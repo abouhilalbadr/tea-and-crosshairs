@@ -10,3 +10,12 @@ Spoken by MeloTTS's ready-made "EN-Default" English voice (a calm woman's voice,
 | 0:33 | the music fades, the scope settles | "Breathe in…" |
 | 0:40 | the shot | "One calm shot." |
 | 0:55 | the logo | "Tea and Crosshairs." (written "Tea and Cross Hairs." for the reader: as one word it said "cross-shirz") |
+
+## Trailer v3 (28 Nov 2026): two more lines
+
+Same voice, same settings (`make_voice.py lines EN-Default 0.9 0 vo_07`, then `vo_08`); the six lines above are unchanged, only their moments moved a little with the new cut.
+
+| Picture | Line |
+|---|---|
+| the pigeon flies on, one feather short | "Well… Almost." (`vo_07_almost.wav`) |
+| the coin, the dog, the hat | "And the odd surprise." (`vo_08_surprise.wav`) |

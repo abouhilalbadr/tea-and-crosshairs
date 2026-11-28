@@ -39,7 +39,7 @@ namespace SniperGame.DevTools
         AudioSource voiceSource;
         float musicLevel; // what the script wants the music at; it dips under the voice (see LateUpdate)
         float duck = 1f;
-        const float Ducked = 0.2f; // the music's share while a line is spoken
+        const float Ducked = 0.55f; // the music's share while a line is spoken (it is quiet already)
         const float PlaceDucked = 0.35f; // and the place's own sounds' (chatter, gulls, rain)
         readonly System.Collections.Generic.Dictionary<AudioSource, float> placeVolumes = new System.Collections.Generic.Dictionary<AudioSource, float>();
 
@@ -135,19 +135,22 @@ namespace SniperGame.DevTools
             // Each place opens with its dossier card; the trailer only decides two frames later whether it wants it,
             // so hide the menus as the place loads, before its first frame is drawn (they flashed up for 30 ms)
             SceneManager.sceneLoaded += HideMenusOnLoad;
+            ComicDirector.OnlyWhenForced = true; // comic moments where the script wants them, not by chance
 
             yield return ColdOpen();
             yield return TownIsAlive();
             yield return OneOfThem();
             yield return TheCalmAndTheShot();
             yield return After();
+            yield return OddSurprises();
             yield return TheEnd();
             Finished?.Invoke();
         }
 
-        const float Loud = 0.6f;
+        /// <summary>The music at its fullest: very low, a background under the town's own sounds and the voice.</summary>
+        const float Loud = 0.16f;
 
-        // ---------- The trailer (v2, approved 30 Oct 2026; Branding/Video/trailer-script.md) ----------
+        // ---------- The trailer (v3, approved 28 Nov 2026; Branding/Video/trailer-script.md) ----------
 
         IEnumerator ColdOpen() // 0:00–0:04: the teacup on the ledge, rising to the golden street
         {
@@ -171,18 +174,112 @@ namespace SniperGame.DevTools
         {
             StartCoroutine(Caption("A quiet town.", 0.6f, 3.2f));
             StartCoroutine(Say(1, 0.7f));
-            (string scene, int crowd)[] shots =
+            // The market: the stalls, then someone on a bench (seated as the place loads, settled by their cut)
+            yield return Load("L02_MarketSquare", gameUi: false, prepare: () => SeatPeople(3));
+            yield return StreetShot(2 * Beat, 0, null);
+            yield return BenchShot(2 * Beat);
+            yield return Load("L03_HarborDocks", gameUi: false);
+            yield return StreetShot(2 * Beat, 0, null);
+            yield return StreetShot(2 * Beat, 1, null);
+            // The pass: the village where the road begins, then the convoy on the switchbacks
+            yield return Load("L05_MountainPass", gameUi: false, prepare: () => SendConvoy(-330f));
+            yield return Drone(2 * Beat, t =>
             {
-                ("L02_MarketSquare", 0), ("L02_MarketSquare", 1), ("L03_HarborDocks", 0), ("L03_HarborDocks", 1),
-                ("L06_RainDistrict", 0), ("L06_RainDistrict", 1), ("L07_EmbassyGala", 0), ("L07_EmbassyGala", 1),
-                ("L05_MountainPass", 0), ("L08_TheDam", 0), ("L04_GrandHotel", 0)
-            };
-            string loaded = null;
-            foreach (var (scene, crowd) in shots)
+                Vector3 look = new Vector3(-455f, 5f, 25f);
+                Vector3 p = Vector3.Lerp(new Vector3(-585f, 30f, -90f), new Vector3(-575f, 28.5f, -80f), t);
+                return (p, Quaternion.LookRotation(look - p));
+            }, 52f);
+            yield return ConvoyShot(2 * Beat);
+            foreach (string scene in new[] { "L07_EmbassyGala", "L06_RainDistrict" })
             {
-                if (scene != loaded) { yield return Load(scene, gameUi: false); loaded = scene; }
-                yield return StreetShot(2 * Beat, crowd, null);
+                yield return Load(scene, gameUi: false);
+                yield return StreetShot(2 * Beat, 0, null);
+                yield return StreetShot(2 * Beat, 1, null);
             }
+            yield return Load("L04_GrandHotel", gameUi: false);
+            yield return StreetShot(2 * Beat, 0, null);
+        }
+
+        // ---------- Staging: things the game does by itself given time, set up at once for a two-beat cut ----------
+
+        static readonly System.Reflection.FieldInfo SeatField = typeof(NpcBrain).GetField("seat", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        static readonly System.Reflection.MethodInfo SitDownMethod = typeof(NpcBrain).GetMethod("SitDown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        readonly System.Collections.Generic.List<SitSpot> seated = new System.Collections.Generic.List<SitSpot>();
+
+        /// <summary>
+        /// Sits the nearest passers-by on benches the camera can see (in play they wander over in their own time,
+        /// which a trailer cut can't wait for). Their own sitting code places them.
+        /// </summary>
+        void SeatPeople(int count)
+        {
+            seated.Clear();
+            var free = NpcBrain.All.Where(n => n != null && n.isActiveAndEnabled && n.IsPasserBy).ToList();
+            if (free.Count == 0 || SeatField == null || SitDownMethod == null) return;
+            Vector3 middle = free.Aggregate(Vector3.zero, (a, b) => a + b.transform.position) / free.Count;
+            foreach (var spot in FindObjectsByType<SitSpot>(FindObjectsSortMode.None).OrderBy(s => (s.transform.position - middle).sqrMagnitude))
+            {
+                if (seated.Count >= count || free.Count == 0) break;
+                if (!BenchCamera(spot, out _, out _)) continue;
+                var who = free.OrderBy(n => (n.transform.position - spot.transform.position).sqrMagnitude).First();
+                free.Remove(who);
+                SeatField.SetValue(who, spot);
+                spot.Taken = who;
+                SitDownMethod.Invoke(who, null);
+                seated.Add(spot);
+            }
+            Physics.SyncTransforms();
+        }
+
+        /// <summary>Where the camera stands for a bench: a few steps in front and to one side, with nothing in the way.</summary>
+        static bool BenchCamera(SitSpot spot, out Vector3 camera, out Vector3 side)
+        {
+            Vector3 front = spot.transform.forward, seat = spot.transform.position + Vector3.up * 1.0f;
+            foreach (float way in new[] { 1f, -1f })
+            {
+                side = Vector3.Cross(Vector3.up, front) * way;
+                camera = spot.transform.position + front * 4.6f + side * 2.6f + Vector3.up * 1.45f;
+                if (Physics.CheckSphere(camera, 0.5f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (Blocked(seat + (camera - seat).normalized * 1.2f, camera)) continue; // (from just clear of the bench's own blocker)
+                if (Blocked(seat + (camera - side * 1.8f - seat).normalized * 1.2f, camera - side * 1.8f)) continue;
+                return true;
+            }
+            camera = side = default;
+            return false;
+        }
+
+        /// <summary>A slow pass in front of someone sitting on a bench, the square going by behind them.</summary>
+        IEnumerator BenchShot(float seconds)
+        {
+            var spot = seated.FirstOrDefault(s => s != null && s.Taken != null && s.Taken.IsSitting);
+            if (spot == null || !BenchCamera(spot, out Vector3 camera, out Vector3 side))
+            {
+                yield return StreetShot(seconds, 1, null);
+                yield break;
+            }
+            Vector3 lookAt = spot.transform.position + Vector3.up * 1.0f - side * 0.3f;
+            yield return Drone(seconds, t =>
+            {
+                Vector3 p = camera - side * Mathf.Lerp(0f, 1.8f, t);
+                return (p, Quaternion.LookRotation(lookAt - p));
+            }, 34f);
+        }
+
+        /// <summary>Puts the Mountain Pass convoy this far (m, negative = before) from its stop at the checkpoint.</summary>
+        static void SendConvoy(float fromTheStop)
+        {
+            var convoy = FindFirstObjectByType<SniperGame.Vehicles.Convoy>();
+            var stop = FindFirstObjectByType<SniperGame.Vehicles.VehicleStop>();
+            if (convoy != null && stop != null) convoy.JumpTo(convoy.Path.NearestDistance(stop.transform.position) + fromTheStop);
+        }
+
+        /// <summary>From the roadside on the valley's edge: the three cars come up the row and pass, the range behind them.</summary>
+        IEnumerator ConvoyShot(float seconds)
+        {
+            var cars = FindObjectsByType<SniperGame.Vehicles.Vehicle>(FindObjectsSortMode.None);
+            var car = cars.FirstOrDefault(v => v.name.Contains("Moreau")) ?? cars.FirstOrDefault();
+            if (car == null) { yield return StreetShot(seconds, 0, null); yield break; }
+            Vector3 camera = car.transform.position + car.transform.forward * 24f + Vector3.back * 8.5f + Vector3.up * 2.2f; // the valley is to the south
+            yield return Drone(seconds, t => (camera, Quaternion.LookRotation(car.transform.position + Vector3.up * 1.2f - camera)), 42f);
         }
 
         IEnumerator OneOfThem() // 0:18–0:29: the dossier, then the crosshair over faces in three places
@@ -208,18 +305,20 @@ namespace SniperGame.DevTools
                 var passer = NpcBrain.All.Where(n => !n.IsTarget).OrderBy(n => (n.transform.position - target.transform.position).sqrMagnitude).FirstOrDefault();
                 return (passer != null ? BodyCentre(passer) : BodyCentre(target) + Vector3.right * 6f, BodyCentre(target));
             });
-            // The Dam, 800 m and a crosswind
-            yield return ScopeSlide("L08_TheDam", 5 * Beat, 2, () =>
+            // The Mountain Pass: the convoy pulls up at the checkpoint and he steps out to smoke; from the officer
+            // on duty across to him (the convoy is a second from stopping as the cut lands)
+            yield return ScopeSlide("L05_MountainPass", 8 * Beat, 2, () =>
             {
                 var target = NpcBrain.All.First(n => n.IsTarget);
-                return (BodyCentre(target) + Vector3.right * 6f + Vector3.up * 2f, BodyCentre(target));
-            });
+                var officer = NpcBrain.All.Where(n => n.name.StartsWith("Police")).OrderBy(n => (n.transform.position - target.transform.position).sqrMagnitude).FirstOrDefault();
+                return (officer != null ? BodyCentre(officer) : BodyCentre(target) + Vector3.right * 6f, BodyCentre(target));
+            }, prepare: () => SendConvoy(-16f), fastForward: 1f);
             hands.Scoping = false;
         }
 
-        IEnumerator TheCalmAndTheShot() // 0:29–0:43: the music goes, a breath, one shot
+        IEnumerator TheCalmAndTheShot() // the music goes, a breath, a shot that a pigeon takes, then the one that counts
         {
-            yield return Load("L03_HarborDocks", gameUi: true, scopeZoom: 2); // the cut lands with the scope already up
+            yield return Load("L03_HarborDocks", gameUi: true, scopeZoom: 2, comic: ComicKind.Pigeon); // the cut lands with the scope already up
             var brandt = NpcBrain.All.First(n => n.IsTarget);
             Freeze(brandt, StillSpot(brandt)); // switching his brain off also takes him off NpcBrain.All: remember where he is
             shotAt = StillSpot(brandt);
@@ -246,15 +345,123 @@ namespace SniperGame.DevTools
             musicSource.Pause();
             Physics.SyncTransforms();
             chest = BodyCentre(brandt);
-            LookAt(aim, eye, HoldFor(FindFirstObjectByType<RifleController>().Ballistics, eye, chest));
+            var ballistics = FindFirstObjectByType<RifleController>().Ballistics;
+            LookAt(aim, eye, HoldFor(ballistics, eye, chest));
             hands.Fire = true;
-            StartCoroutine(Caption("One calm shot.", 5.2f, 2.2f));
-            StartCoroutine(Say(4, 5.3f));
-            yield return Seconds(8f);
+
+            // The pigeon takes this one (if there was room for it to fly: otherwise this was the shot that counts)
+            var comic = FindFirstObjectByType<ComicDirector>();
+            yield return Seconds(0.25f);
+            if (comic != null && comic.Played)
+            {
+                StartCoroutine(Caption("Well. Almost.", 3.1f, 1.5f));
+                StartCoroutine(Say(6, 3.2f));
+                for (int f = 0; comic.IsPlaying && f < Frames(9f); f++) yield return null;
+                // Back at the rifle: the scope comes up again, settles on him, and the second shot is the calm one
+                for (int f = 0, n = Frames(1.7f); f < n; f++)
+                {
+                    SetSwayAmplitude(sway, 0f);
+                    LookAt(aim, eye, BodyCentre(brandt));
+                    yield return null;
+                }
+                Physics.SyncTransforms();
+                LookAt(aim, eye, HoldFor(ballistics, eye, BodyCentre(brandt)));
+                hands.Fire = true;
+            }
+            StartCoroutine(Caption("One calm shot.", 3.4f, 2.2f)); // over the fall
+            StartCoroutine(Say(4, 3.5f));
+            yield return Seconds(7.4f);
             hands.Scoping = hands.HoldBreath = false;
         }
 
-        IEnumerator After() // 0:43–0:49: people run for the doorways; the journal page
+        /// <summary>
+        /// Three quick cuts of the other comic moments, each played by the game itself: the shot is fired behind
+        /// the cut, so each opens on its moment. The coin and the dog share the Market Square (the dog sets off as
+        /// the place loads, and is well into its run when its cut comes); the hat is on the docks.
+        /// </summary>
+        IEnumerator OddSurprises()
+        {
+            StartCoroutine(Caption("And the odd surprise.", 0.3f, 2.6f));
+            StartCoroutine(Say(7, 0.4f));
+            ComicFilm.SkipRide = true;
+            StreetGags.AlwaysWatching = true;
+
+            yield return Load("L02_MarketSquare", gameUi: true, scopeZoom: 2, comic: ComicKind.LuckyDuck, prepare: () =>
+            {
+                StandStill();
+                // The dog crosses the middle of the square: sent near whoever stands nearest the middle of everyone
+                var people = NpcBrain.All.Where(n => n != null && n.isActiveAndEnabled && n.IsPasserBy).ToList();
+                Vector3 middle = people.Aggregate(Vector3.zero, (a, b) => a + b.transform.position) / Mathf.Max(1, people.Count);
+                var near = people.OrderBy(n => (n.transform.position - middle).sqrMagnitude).FirstOrDefault();
+                if (near != null) new GameObject("Trailer Street Gag").AddComponent<StreetGags>().Begin(near, 0f);
+            }, fireAt: () => BodyCentre(NpcBrain.All.First(n => n.IsTarget)));
+            yield return Seconds(4 * Beat);
+            yield return DogShot(4 * Beat);
+
+            yield return Load("L03_HarborDocks", gameUi: true, scopeZoom: 2, comic: ComicKind.HatChase, prepare: () => StandStill(),
+                fireAt: () => NpcBrain.All.First(n => n.IsTarget).GetComponent<CharacterModel>().HatCentre + Vector3.up * 0.4f);
+            yield return Seconds(4 * Beat);
+
+            ComicFilm.SkipRide = false;
+            StreetGags.AlwaysWatching = false;
+            hands.Scoping = hands.HoldBreath = false;
+        }
+
+        /// <summary>The target stops where he is (his brain stays on: the comic moments ask what he is doing).</summary>
+        static NpcBrain StandStill()
+        {
+            var target = NpcBrain.All.First(n => n.IsTarget);
+            var agent = target.GetComponent<NavMeshAgent>();
+            if (agent != null && agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.velocity = Vector3.zero;
+            }
+            return target;
+        }
+
+        /// <summary>Trots along beside the dog with the sausages, looking a little behind it for whoever is giving chase.</summary>
+        IEnumerator DogShot(float seconds)
+        {
+            var dog = FindFirstObjectByType<SniperGame.World.TrottingDog>();
+            UseDrone(true);
+            if (dog == null)
+            {
+                StartCoroutine(KeepGameUiOff(seconds + 0.5f));
+                yield return StreetShot(seconds, 0, null);
+                yield break;
+            }
+            droneCamera.fieldOfView = 38f;
+            Vector3 eye = default, at = default;
+            float side = 0f;
+            for (int f = 0, n = Frames(seconds); f < n; f++)
+            {
+                SetGameUi(false); // (the coin's film ends during this cut and would switch the HUD back on)
+                if (dog != null)
+                {
+                    Vector3 p = dog.transform.position, ahead = dog.transform.forward, right = dog.transform.right;
+                    if (side == 0f)
+                    {
+                        side = 1f;
+                        Vector3 first = p + right * 4.2f + ahead * 1.6f + Vector3.up;
+                        if (Physics.CheckSphere(first, 0.5f, ~0, QueryTriggerInteraction.Ignore) || Blocked(p + Vector3.up * 0.6f, first)) side = -1f;
+                        eye = p + right * (side * 4.2f) + ahead * 1.6f + Vector3.up;
+                    }
+                    eye = Vector3.Lerp(eye, p + right * (side * 4.2f) + ahead * 1.6f + Vector3.up, 0.12f);
+                    at = p - ahead * 1.4f + Vector3.up * 0.55f;
+                }
+                droneCamera.transform.SetPositionAndRotation(eye, Quaternion.LookRotation(at - eye));
+                yield return null;
+            }
+        }
+
+        /// <summary>Keeps the game's own screens hidden for a while (a film ending elsewhere would switch the HUD back on).</summary>
+        IEnumerator KeepGameUiOff(float seconds)
+        {
+            for (int f = 0, n = Frames(seconds); f < n; f++) { SetGameUi(false); yield return null; }
+        }
+
+        IEnumerator After() // people run for the doorways; the journal page
         {
             musicSource.time = 52f; // the track builds again here
             musicLevel = 0f;
@@ -349,9 +556,9 @@ namespace SniperGame.DevTools
         }
 
         /// <summary>The scope up in a place, the crosshair gliding from one person to another.</summary>
-        IEnumerator ScopeSlide(string scene, float seconds, int zoom, Func<(Vector3 from, Vector3 to)> people)
+        IEnumerator ScopeSlide(string scene, float seconds, int zoom, Func<(Vector3 from, Vector3 to)> people, Action prepare = null, float fastForward = 0f)
         {
-            yield return Load(scene, gameUi: true, scopeZoom: zoom); // the cut lands with the scope already up
+            yield return Load(scene, gameUi: true, scopeZoom: zoom, prepare: prepare, fastForward: fastForward); // the cut lands with the scope already up
             var aim = FindFirstObjectByType<AimController>();
             hands.HoldBreath = true;
             SetSwayAmplitude(FindFirstObjectByType<WeaponSway>(), 0.25f);
@@ -546,8 +753,14 @@ namespace SniperGame.DevTools
             Physics.SyncTransforms();
         }
 
-        IEnumerator Load(string scene, bool gameUi, bool keepDossier = false, int scopeZoom = -1)
+        /// <param name="comic">The comic moment this place's contract has (none unless given).</param>
+        /// <param name="prepare">Run once the place is loaded and its contract begun, before anything is shown.</param>
+        /// <param name="fastForward">Seconds of the town's time to let pass behind the cut (shots that start in the scope only).</param>
+        /// <param name="fireAt">A point to shoot at behind the cut, so the shot opens on what the bullet sets off.</param>
+        IEnumerator Load(string scene, bool gameUi, bool keepDossier = false, int scopeZoom = -1, ComicKind? comic = null,
+                         Action prepare = null, float fastForward = 0f, Func<Vector3> fireAt = null)
         {
+            ComicDirector.ForceNext = comic;
             // Hold the last picture of the shot on screen while the next place loads and settles (two frames), so the
             // cut goes straight to the new shot: no glimpse of its own camera or menus before the trailer sets them
             if (hold != null && !shownAShot) // the very first frames: black, not the room the editor started in
@@ -578,6 +791,7 @@ namespace SniperGame.DevTools
             var dossier = FindFirstObjectByType<DossierScreen>();
             if (dossier != null && !keepDossier) dossier.Begin();
             GameServices.Register(hands);
+            prepare?.Invoke();
             foreach (var source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
             {
                 if (source == musicSource || source.clip == null) continue;
@@ -594,7 +808,20 @@ namespace SniperGame.DevTools
             {
                 hands.Scoping = true;
                 SetZoom(FindFirstObjectByType<ScopeController>(), scopeZoom);
+                if (fastForward > 0f) Time.timeScale = fastForward / ScopeSettle;
                 yield return Seconds(ScopeSettle);
+                Time.timeScale = 1f;
+            }
+            if (fireAt != null)
+            {
+                var aim = FindFirstObjectByType<AimController>();
+                SetSwayAmplitude(FindFirstObjectByType<WeaponSway>(), 0f);
+                hands.HoldBreath = true;
+                Physics.SyncTransforms();
+                Vector3 eye = sceneCamera.transform.position;
+                LookAt(aim, eye, HoldFor(FindFirstObjectByType<RifleController>().Ballistics, eye, fireAt()));
+                hands.Fire = true;
+                yield return Seconds(4f / Fps); // the rifle fires, the game works out what the bullet meets, its film begins
             }
             if (hold != null) hold.enabled = false; // drawn from the next frame, which shows the new shot
             shownAShot = true; // the very first place has no shot before it to hold

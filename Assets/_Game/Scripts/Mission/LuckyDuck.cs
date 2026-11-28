@@ -113,7 +113,7 @@ namespace SniperGame.Mission
 
             // 1. Ride with the bullet towards him: he has stopped, looks down, and bends for the coin
             float length = Vector3.Distance(start, plan.Impact);
-            float left = length;
+            float left = ComicFilm.SkipRide ? 1.2f : length;
             bool skipped = false;
             for (float t = 0f; t < ComicFilm.RideSeconds && left > 1.2f && !skipped; t += Time.unscaledDeltaTime)
             {

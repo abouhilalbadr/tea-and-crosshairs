@@ -6,7 +6,24 @@ A cozy, low-poly sniper game for Windows, made in Unity 6. You watch a town thro
 target's still moment, and take one careful shot. Nothing ever fails: if the target gets away, the town calms
 down and his routine starts again. It is built to be played for a short while each day, not to be won.
 
+<p align="center">
+  <a href="https://github.com/abouhilalbadr/tea-and-crosshairs/releases/download/videos-2026-11/trailer-1080p.mp4">
+    <img src="Branding/Video/trailer-poster.jpg" alt="Watch the trailer (1 minute 14 seconds)" width="760">
+  </a>
+</p>
+
+**The trailer** (1 min 14 s) and **one whole contract, uncut** (1 min 32 s) are on the
+[releases page](https://github.com/abouhilalbadr/tea-and-crosshairs/releases/tag/videos-2026-11). GitHub does not
+play a video kept in a repository's files, so the picture above opens the 1080p trailer file itself.
+
 ![The Market Square](Branding/Screenshots/hero_L02_MarketSquare.png)
+
+| | |
+|---|---|
+| ![The Mountain Pass](Branding/Screenshots/hero_L05_MountainPass.png) | ![The Harbor Docks](Branding/Screenshots/hero_L03_HarborDocks.png) |
+| ![A pigeon takes the shot](Branding/Screenshots/moment_pigeon.png) | ![A dog runs off with the sausages](Branding/Screenshots/moment_dog.png) |
+
+Every picture is taken from the running game; all of them are in `Branding/Screenshots/`.
 
 ## What is in the game
 
@@ -36,7 +53,7 @@ To keep it small, these are **not** here:
 | Left out | Size | How to get it back |
 |---|---|---|
 | `Assets/_Game/Generated/` (merged buildings, woods and scenery) | 8.4 GB | Written by the builders: see below |
-| `Branding/Video/*.mp4` (trailer, gameplay) | 450 MB | Recorded with *SniperGame > Video* |
+| `Branding/Video/*.mp4` (trailer, gameplay) | 1.2 GB | 1080p copies and the 4K trailer are on the releases page; recorded with *SniperGame > Video* |
 | `Builds/` (the game and its installer) | 4.4 GB | *SniperGame > Build* |
 | `Library/`, `Temp/`, `Logs/`, `UserSettings/` | | Unity makes them when the project opens |
 | `Tools/InnoSetup`, `Tools/Python310`, `Tools/models`, … | 3 GB | Installed tools, not written here |

@@ -55,6 +55,9 @@ LINES = [
     ("vo_04_breathe", "Breathe in..."),
     ("vo_05_shot", "One calm shot."),
     ("vo_06_title", "Tea and Cross Hairs."),  # as one word the reader said "cross-shirz"
+    # Trailer v3 (28 Nov 2026): the comic moments
+    ("vo_07_almost", "Well... Almost."),
+    ("vo_08_surprise", "And the odd surprise."),
 ]
 
 

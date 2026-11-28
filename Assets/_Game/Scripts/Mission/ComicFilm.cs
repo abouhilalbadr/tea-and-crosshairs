@@ -17,6 +17,16 @@ namespace SniperGame.Mission
         const float Slowing = 3f;
         static readonly Vector3 CameraOffset = new Vector3(0.07f, 0.035f, -0.32f); // as the bullet-cam: right, up, back
 
+        /// <summary>
+        /// The films start where the ride would end, with no ride (the trailer's quick cuts of the lucky duck and
+        /// the hat chase use this; never set in a game).
+        /// </summary>
+        public static bool SkipRide;
+
+        /// <summary>Clears static state when Play Mode starts, even if domain reload is turned off.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() => SkipRide = false;
+
         public static bool FirePressed => GameServices.PlayerInput != null && GameServices.PlayerInput.FirePressed;
 
         /// <summary>The bullet's speed, for working out how slow time has to run to match the ride.</summary>

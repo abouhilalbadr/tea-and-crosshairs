@@ -101,7 +101,7 @@ namespace SniperGame.Mission
 
             // 1. Ride with the bullet to where it passes his head
             float length = Vector3.Distance(start, plan.Pass);
-            float left = length;
+            float left = ComicFilm.SkipRide ? 0.8f : length;
             bool skipped = false;
             for (float t = 0f; t < ComicFilm.RideSeconds && left > 0.8f && !skipped; t += Time.unscaledDeltaTime)
             {
