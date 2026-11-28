@@ -86,6 +86,9 @@ built step by step on the original machine, which keeps the complete project.
 | `Docs/Plan/` | The design plan, milestone by milestone |
 | `Tools/Installer/` | The Inno Setup script and the installer's pictures |
 
+The game's website lives in a `Website/` folder beside these, but it is its own repository
+([tea-and-crosshairs-website](https://github.com/abouhilalbadr/tea-and-crosshairs-website)), so it is not in this one.
+
 ## Playing and testing in the Editor
 
 Open `Assets/_Game/Scenes/Safehouse.unity` and press Play.

@@ -71,3 +71,6 @@ crashlytics-build.properties
 # Windows
 Thumbs.db
 Desktop.ini
+
+# The website is its own repository (abouhilalbadr/tea-and-crosshairs-website)
+/Website/
