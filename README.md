@@ -101,7 +101,7 @@ One page: the trailer, the eight places, a contract step by step, the odd surpri
 
 - The `Website/` folder here is a link (a Git submodule) to the site's own public repository,
   [tea-and-crosshairs-website](https://github.com/abouhilalbadr/tea-and-crosshairs-website), which GitHub Pages
-  serves. This repository stays private; that one is public because the free plan only serves public ones.
+  serves. The site has a repository of its own because GitHub Pages serves a whole repository as the site.
 - After cloning this repository, `git submodule update --init` fetches the site's files into `Website/`.
 - To change the site: edit `Website/index.html`, commit and push inside `Website/`, then commit the `Website`
   entry here so this repository points at the new version.
