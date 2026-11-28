@@ -2,6 +2,12 @@
   <img src="Branding/TeaAndCrosshairs-LogoKit/png/tea-and-crosshairs-horizontal-color-1600.png" alt="Tea &amp; Crosshairs" width="460">
 </p>
 
+<p align="center">
+  <a href="https://abouhilalbadr.github.io/tea-and-crosshairs-website/"><b>Website</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/abouhilalbadr/tea-and-crosshairs-website/releases/latest"><b>Download for Windows</b></a>
+</p>
+
 A cozy, low-poly sniper game for Windows, made in Unity 6. You watch a town through a scope, wait for the
 target's still moment, and take one careful shot. Nothing ever fails: if the target gets away, the town calms
 down and his routine starts again. It is built to be played for a short while each day, not to be won.
@@ -85,9 +91,22 @@ built step by step on the original machine, which keeps the complete project.
 | `Branding/` | The logo kit and screenshots taken from the running game |
 | `Docs/Plan/` | The design plan, milestone by milestone |
 | `Tools/Installer/` | The Inno Setup script and the installer's pictures |
+| `Website/` | The game's website (see below) |
 
-The game's website lives in a `Website/` folder beside these, but it is its own repository
-([tea-and-crosshairs-website](https://github.com/abouhilalbadr/tea-and-crosshairs-website)), so it is not in this one.
+## The website
+
+**https://abouhilalbadr.github.io/tea-and-crosshairs-website/**
+
+One page: the trailer, the eight places, a contract step by step, the odd surprises, and the download.
+
+- The `Website/` folder here is a link (a Git submodule) to the site's own public repository,
+  [tea-and-crosshairs-website](https://github.com/abouhilalbadr/tea-and-crosshairs-website), which GitHub Pages
+  serves. This repository stays private; that one is public because the free plan only serves public ones.
+- After cloning this repository, `git submodule update --init` fetches the site's files into `Website/`.
+- To change the site: edit `Website/index.html`, commit and push inside `Website/`, then commit the `Website`
+  entry here so this repository points at the new version.
+- The Windows installer that the site's button downloads is on that repository's
+  [releases page](https://github.com/abouhilalbadr/tea-and-crosshairs-website/releases/latest), as one zip.
 
 ## Playing and testing in the Editor
 
