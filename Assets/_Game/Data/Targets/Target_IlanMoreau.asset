@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79a750b68bea2f4aa767c04b79a6e1d, type: 3}
+  m_Name: Target_IlanMoreau
+  m_EditorClassIdentifier: SniperGame::SniperGame.NPC.TargetProfile
+  targetName: Ilan Moreau
+  description: Grey suit, sunglasses. Rides in the back of the middle SUV; steps
+    out at the police checkpoint to smoke for about 15 s. Two bodyguards in black
+    ride behind him.
+  jacketColor: {r: 0.55, g: 0.56, b: 0.58, a: 1}
+  trousersColor: {r: 0.55, g: 0.56, b: 0.58, a: 1}
+  wearsHat: 0
+  hatStyle: 1
+  hatColor: {r: 0.08, g: 0.08, b: 0.09, a: 1}
+  backpack: 0
+  backpackColor: {r: 0.5, g: 0.5, b: 0.52, a: 1}
+  vest: 0
+  vestColor: {r: 0.95, g: 0.95, b: 0.9, a: 1}
+  glasses: 1
+  tie: 0
+  tieColor: {r: 0.2, g: 0.35, b: 0.7, a: 1}
+  accessory: Cigarette
+  walkSpeed: 1.3
+  escapeSpeed: 4.5

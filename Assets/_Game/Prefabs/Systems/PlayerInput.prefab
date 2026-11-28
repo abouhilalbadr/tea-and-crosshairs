@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4126100042435666518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1213656460689264233}
+  - component: {fileID: 4972425633376311456}
+  - component: {fileID: 1421129939766379710}
+  m_Layer: 0
+  m_Name: PlayerInput
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1213656460689264233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4126100042435666518}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4972425633376311456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4126100042435666518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 875e3976735835b419ea808e20d06d68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SniperGame::SniperGame.Input.PcPlayerInput
+  settings: {fileID: 11400000, guid: b06d9aa2160b80c46a2d5bb4d6377316, type: 2}
+--- !u!114 &1421129939766379710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4126100042435666518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb744b82712b27488069e129dc22fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SniperGame::SniperGame.Input.GamepadHaptics
+  settings: {fileID: 11400000, guid: b06d9aa2160b80c46a2d5bb4d6377316, type: 2}
+  kickLowMotor: 0.6
+  kickHighMotor: 0.9
+  kickSeconds: 0.15
+  beatStrength: 0.15
+  slowBeatInterval: 1.1
+  fastBeatInterval: 0.55
+  shudderStrength: 0.3
+  shudderSeconds: 0.4

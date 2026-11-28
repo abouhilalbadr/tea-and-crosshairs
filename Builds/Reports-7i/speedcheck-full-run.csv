@@ -1,0 +1,49 @@
+place,view,average ms,95% of frames under ms,worst ms
+Safehouse,room (scripts and CPU 0.5 / graphics card 2.7),2.8,2.9,3.4
+L01_RooftopTraining,Vantage 1 - Rooftop (A) (scripts and CPU 0.9 / graphics card 3.4),3.5,3.6,4.0
+L01_RooftopTraining,Vantage 2 - Water tower (B) (scripts and CPU 0.9 / graphics card 3.4),3.5,3.6,3.9
+ScopeTest,Vantage 1 - Rooftop (scripts and CPU 0.5 / graphics card 2.8),2.8,2.9,3.2
+ScopeTest,Vantage 2 - Water tower (scripts and CPU 0.6 / graphics card 2.5),2.6,2.7,3.3
+ScopeTest,Vantage 3 - Balcony (scripts and CPU 0.6 / graphics card 2.6),2.7,2.8,3.0
+Daily_Street,Vantage 1 - Rooftop (A) (scripts and CPU 0.9 / graphics card 3.4),3.5,3.7,3.9
+Daily_Street,Vantage 2 - Water tower (B) (scripts and CPU 0.9 / graphics card 3.4),3.5,3.6,3.9
+L02_MarketSquare,Vantage 1 - Clock tower (scripts and CPU 1.5 / graphics card 3.5),3.6,3.7,5.3
+L02_MarketSquare,Vantage 2 - Parking garage (scripts and CPU 1.5 / graphics card 3.4),3.6,3.7,4.2
+L03_HarborDocks,Vantage 1 - Crane cab (scripts and CPU 1.6 / graphics card 3.2),3.3,3.6,4.5
+L03_HarborDocks,Vantage 2 - Container stack (scripts and CPU 1.4 / graphics card 3.1),3.2,3.5,3.9
+L03_HarborDocks,Vantage 3 - Lighthouse (scripts and CPU 1.7 / graphics card 3.1),3.4,3.8,4.4
+L04_GrandHotel,Vantage 1 - Office tower (scripts and CPU 2.1 / graphics card 9.0),9.2,9.3,11.8
+L04_GrandHotel,Vantage 2 - Billboard (scripts and CPU 2.1 / graphics card 9.5),9.7,9.8,12.1
+Daily_Market,Vantage 1 - Clock tower (scripts and CPU 1.6 / graphics card 7.4),7.6,7.7,11.6
+Daily_Market,Vantage 2 - Parking garage (scripts and CPU 1.6 / graphics card 7.4),7.6,7.7,9.9
+Daily_Harbor,Vantage 1 - Crane cab (scripts and CPU 1.5 / graphics card 3.2),3.3,3.6,5.9
+Daily_Harbor,Vantage 2 - Container stack (scripts and CPU 1.4 / graphics card 3.1),3.2,3.4,6.5
+Daily_Harbor,Vantage 3 - Lighthouse (scripts and CPU 1.6 / graphics card 3.1),3.3,3.7,5.8
+Daily_Hotel,Vantage 1 - Office tower (scripts and CPU 1.9 / graphics card 9.0),9.2,9.3,9.8
+Daily_Hotel,Vantage 2 - Billboard (scripts and CPU 2.0 / graphics card 9.5),9.6,9.7,12.4
+L05_MountainPass,Vantage 1 - Radio mast (scripts and CPU 0.9 / graphics card 2.6),2.7,2.8,5.7
+L05_MountainPass,Vantage 2 - Rock ledge (scripts and CPU 0.9 / graphics card 2.5),2.6,2.7,4.9
+L06_RainDistrict,Vantage 1 - Neon sign gantry (scripts and CPU 2.3 / graphics card 6.3),16.2,16.7,19.4
+L06_RainDistrict,Vantage 2 - Apartment balcony (scripts and CPU 2.7 / graphics card 7.7),17.7,18.3,22.1
+L06_RainDistrict,  without sun shadows saves 2.3 ms,,,
+L06_RainDistrict,  without scenery: South West saves 1.4 ms,,,
+L06_RainDistrict,  without scenery: Gantry Building saves 1.1 ms,,,
+L06_RainDistrict,  without scenery: Gantry Post saves 1.0 ms,,,
+L06_RainDistrict,  without scenery: Apartment Block saves 1.1 ms,,,
+L06_RainDistrict,  without scenery: Balcony saves 1.0 ms,,,
+L06_RainDistrict,  without scenery: Balconies saves 1.2 ms,,,
+L06_RainDistrict,  without everyone in town saves 12.5 ms,,,
+L07_EmbassyGala,Vantage 1 - Bell tower (scripts and CPU 1.9 / graphics card 5.4),5.7,5.9,6.2
+L07_EmbassyGala,Vantage 2 - Rooftop garden (scripts and CPU 2.0 / graphics card 8.3),8.5,8.7,12.2
+L07_EmbassyGala,Vantage 3 - Crane (scripts and CPU 2.0 / graphics card 5.1),5.3,5.4,6.5
+L08_TheDam,Vantage 1 - Canyon ridge (scripts and CPU 0.9 / graphics card 2.3),2.4,2.5,3.0
+L08_TheDam,Vantage 2 - Spillway tower (scripts and CPU 0.9 / graphics card 2.3),2.4,2.6,2.7
+Daily_Mountain,Vantage 1 - Radio mast (scripts and CPU 1.1 / graphics card 2.6),2.7,2.9,3.1
+Daily_Mountain,Vantage 2 - Rock ledge (scripts and CPU 1.0 / graphics card 2.5),2.6,2.7,3.6
+Daily_Rain,Vantage 1 - Neon sign gantry (scripts and CPU 1.5 / graphics card 3.2),3.3,3.4,3.7
+Daily_Rain,Vantage 2 - Apartment balcony (scripts and CPU 1.5 / graphics card 3.2),3.3,3.4,4.3
+Daily_Gala,Vantage 1 - Bell tower (scripts and CPU 2.1 / graphics card 5.2),7.7,8.1,12.5
+Daily_Gala,Vantage 2 - Rooftop garden (scripts and CPU 2.2 / graphics card 6.7),9.2,9.7,12.6
+Daily_Gala,Vantage 3 - Crane (scripts and CPU 2.5 / graphics card 6.1),8.6,9.2,10.2
+Daily_Dam,Vantage 1 - Canyon ridge (scripts and CPU 1.1 / graphics card 2.3),2.5,2.6,2.9
+Daily_Dam,Vantage 2 - Spillway tower (scripts and CPU 1.1 / graphics card 2.4),2.5,2.6,3.0

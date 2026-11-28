@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c4887d07111864d840dee47b99e75e, type: 3}
+  m_Name: ControlSettings
+  m_EditorClassIdentifier: SniperGame::SniperGame.Input.ControlSettings
+  mouseSensitivity: 1
+  invertYMouse: 0
+  gamepadDegreesPerSecond: 160
+  stickDeadzone: 0.12
+  stickCurveExponent: 2
+  invertYGamepad: 0
+  scopeMode: 0
+  scopedSensitivity: 1
+  aimSlowdownGamepad: 1
+  aimSlowdownMouse: 0
+  aimSlowdownMultiplier: 0.6
+  rumbleEnabled: 1
+  rumbleStrength: 1

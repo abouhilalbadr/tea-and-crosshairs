@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b79a750b68bea2f4aa767c04b79a6e1d, type: 3}
+  m_Name: Target_ForemanBrandt
+  m_EditorClassIdentifier: SniperGame::SniperGame.NPC.TargetProfile
+  targetName: Foreman Brandt
+  description: Orange hard hat (the only one on the docks), white high-vis vest,
+    clipboard. Checks the cargo by the crates at the quay edge for about 25 s each
+    round.
+  jacketColor: {r: 0.3, g: 0.34, b: 0.3, a: 1}
+  trousersColor: {r: 0.25, g: 0.25, b: 0.28, a: 1}
+  wearsHat: 1
+  hatStyle: 2
+  hatColor: {r: 0.98, g: 0.5, b: 0.12, a: 1}
+  backpack: 0
+  backpackColor: {r: 0.5, g: 0.5, b: 0.52, a: 1}
+  vest: 1
+  vestColor: {r: 0.95, g: 0.95, b: 0.92, a: 1}
+  glasses: 0
+  accessory: Clipboard
+  walkSpeed: 1.3
+  escapeSpeed: 4.5

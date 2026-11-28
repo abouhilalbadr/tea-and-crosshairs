@@ -1,0 +1,73 @@
+# Tea & Crosshairs: what stays out of the repository
+
+# Unity rebuilds these by itself
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Made by Unity for the code editor
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+.vs/
+.idea/
+.vscode/
+
+# Crash and build leftovers
+sysinfo.txt
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+*.apk
+*.aab
+*.unitypackage
+crashlytics-build.properties
+
+# Scenes the test runner leaves behind when a run is cut short
+/Assets/InitTestScene*.unity
+/Assets/InitTestScene*.unity.meta
+
+# Generated meshes (8.4 GB): the merged buildings, woods and scenery that the level builders and the
+# Setup menus in Assets/_Game/Scripts/Editor write out. Made by the code, so not part of the code base.
+/Assets/_Game/Generated/
+/Assets/_Game/Generated.meta
+
+# A paid third-party character pack (Synty POLYGON) that the game no longer uses: its licence does not allow
+# sharing its files, so it stays on the machine that bought it
+/Assets/ThirdParty/
+/Assets/ThirdParty.meta
+# ... and the screenshots from trying that pack
+/Art/People_v2/[Ss]ynty_*.png
+
+# The trailer and gameplay videos (450 MB)
+/Branding/Video/*.mp4
+
+# The built game and the installer (4 GB and 246 MB; made from the project, kept as release downloads)
+/Builds/*
+!/Builds/Reports-7i/
+
+# Tools that are installed, not written: Inno Setup, Python, the voice models and their downloads.
+# Kept: the installer's script and pictures, and the voice-over script with its sample voices.
+/Tools/*
+!/Tools/Installer/
+!/Tools/voiceover/
+
+# Blender's backup copies
+*.blend1
+*.blend2
+
+# A stray file from a command that went wrong
+/--flip
+
+# Windows
+Thumbs.db
+Desktop.ini

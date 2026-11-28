@@ -1,0 +1,72 @@
+{
+    "version": 1,
+    "name": "GameInputActions",
+    "maps": [
+        {
+            "name": "Gameplay",
+            "id": "c0ffee00-0000-4000-8000-000000000001",
+            "actions": [
+                { "name": "Look", "type": "Value", "id": "1a3c5e70-0b2d-4f61-8a93-c4e5f6071829", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Scope", "type": "Button", "id": "2b4d6f81-1c3e-4072-9ba4-d5f607182930", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Fire", "type": "Button", "id": "3c5e7092-2d4f-4183-acb5-e6071829304a", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "HoldBreath", "type": "Button", "id": "4d6f81a3-3e50-4294-bdc6-f7182930415b", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ZoomIn", "type": "Button", "id": "5e7092b4-4f61-43a5-8ed7-08293041526c", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ZoomOut", "type": "Button", "id": "6f81a3c5-5072-44b6-9fe8-193041526d7e", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Reload", "type": "Button", "id": "7092b4d6-6183-45c7-a0f9-2a41526d7e8f", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Binoculars", "type": "Button", "id": "81a3c5e7-7294-46d8-b10a-3b526d7e8f90", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ChangePosition", "type": "Value", "id": "92b4d6f8-83a5-47e9-821b-4c6d7e8f90a1", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Pause", "type": "Button", "id": "a3c5e709-94b6-48fa-932c-5d7e8f90a1b2", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false }
+            ],
+            "bindings": [
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000001", "path": "<Mouse>/delta", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Look", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000002", "path": "<Gamepad>/rightStick", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Look", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000003", "path": "<Mouse>/rightButton", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Scope", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000004", "path": "<Gamepad>/leftTrigger", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Scope", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000005", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Fire", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000006", "path": "<Gamepad>/rightTrigger", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Fire", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000007", "path": "<Keyboard>/leftShift", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "HoldBreath", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000008", "path": "<Gamepad>/leftStickPress", "interactions": "", "processors": "", "groups": "Gamepad", "action": "HoldBreath", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000009", "path": "<Mouse>/scroll/up", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "ZoomIn", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000a", "path": "<Gamepad>/dpad/up", "interactions": "", "processors": "", "groups": "Gamepad", "action": "ZoomIn", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000b", "path": "<Mouse>/scroll/down", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "ZoomOut", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000c", "path": "<Gamepad>/dpad/down", "interactions": "", "processors": "", "groups": "Gamepad", "action": "ZoomOut", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000d", "path": "<Keyboard>/r", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Reload", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000e", "path": "<Gamepad>/buttonWest", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Reload", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-00000000000f", "path": "<Keyboard>/b", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Binoculars", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000010", "path": "<Gamepad>/buttonNorth", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Binoculars", "isComposite": false, "isPartOfComposite": false },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000011", "path": "<Keyboard>/tab", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "ChangePosition", "isComposite": false, "isPartOfComposite": false },
+                { "name": "Shoulders", "id": "b1000000-0000-4000-8000-000000000012", "path": "1DAxis", "interactions": "", "processors": "", "groups": "", "action": "ChangePosition", "isComposite": true, "isPartOfComposite": false },
+                { "name": "negative", "id": "b1000000-0000-4000-8000-000000000013", "path": "<Gamepad>/leftShoulder", "interactions": "", "processors": "", "groups": "Gamepad", "action": "ChangePosition", "isComposite": false, "isPartOfComposite": true },
+                { "name": "positive", "id": "b1000000-0000-4000-8000-000000000014", "path": "<Gamepad>/rightShoulder", "interactions": "", "processors": "", "groups": "Gamepad", "action": "ChangePosition", "isComposite": false, "isPartOfComposite": true },
+
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000015", "path": "<Keyboard>/escape", "interactions": "", "processors": "", "groups": "KeyboardMouse", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b1000000-0000-4000-8000-000000000016", "path": "<Gamepad>/start", "interactions": "", "processors": "", "groups": "Gamepad", "action": "Pause", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "KeyboardMouse",
+            "bindingGroup": "KeyboardMouse",
+            "devices": [
+                { "devicePath": "<Keyboard>", "isOptional": false, "isOR": false },
+                { "devicePath": "<Mouse>", "isOptional": false, "isOR": false }
+            ]
+        },
+        {
+            "name": "Gamepad",
+            "bindingGroup": "Gamepad",
+            "devices": [
+                { "devicePath": "<Gamepad>", "isOptional": false, "isOR": false }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beed0878e964d04b9afd78383042a9e, type: 3}
+  m_Name: L06_RainDistrict
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.LevelDefinition
+  title: Rain District
+  location: A neon street by the canal
+  timeOfDay: Night, in a storm
+  target: {fileID: 11400000, guid: 9e166ebbae17af342b0cfb6ace705bf9, type: 2}
+  briefing: 'Mara: "The Informant sells the Broker''s names. Two yellow umbrellas
+    on that street tonight; ours limps. Wait for the lightning, count a breath, and
+    the thunder will do the rest."'
+  windSpeed: 3.5
+  windDirection: 90
+  windGusts: 0.4
+  longShotDistance: 200
+  challengeRules:
+  - kind: 10
+    value: 0
+  - kind: 11
+    value: 0
+  calmDownSeconds: 45
+  focusTimerSeconds: 300

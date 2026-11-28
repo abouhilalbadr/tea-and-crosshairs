@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beed0878e964d04b9afd78383042a9e, type: 3}
+  m_Name: L07_EmbassyGala
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.LevelDefinition
+  title: Embassy Gala
+  location: A garden party at an embassy
+  timeOfDay: Sunset
+  target: {fileID: 11400000, guid: 3bfbaec6efeedb94bbfc29d64f2578ec, type: 2}
+  secondTarget: {fileID: 11400000, guid: 96bdae79ab969424dbc3e5e30b752438, type: 2}
+  closingNote: 
+  briefing: 'Mara: "The Dealer brought a double tonight: same tuxedo, same walk.
+    The real one takes the case from the woman in red at the gazebo. Drop one and
+    the other runs, so choose who goes first."'
+  windSpeed: 2
+  windDirection: 200
+  windGusts: 0.3
+  longShotDistance: 300
+  challengeRules:
+  - kind: 12
+    value: 5
+  - kind: 13
+    value: 0
+  calmDownSeconds: 45
+  focusTimerSeconds: 300

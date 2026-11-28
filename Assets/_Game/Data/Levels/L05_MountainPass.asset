@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beed0878e964d04b9afd78383042a9e, type: 3}
+  m_Name: L05_MountainPass
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.LevelDefinition
+  title: Mountain Pass
+  location: A mountain road above the valley
+  timeOfDay: Clear afternoon
+  target: {fileID: 11400000, guid: 5e7e99b1851fef44e981ea80cc4972d8, type: 2}
+  secondTarget: {fileID: 0}
+  closingNote: 
+  briefing: 'Mara: "Moreau moves the Broker''s money by road. His convoy stops at
+    the police checkpoint every time; he can''t help stepping out for a smoke. Shoot
+    a tyre and they''ll stop anywhere, but everyone will know."'
+  windSpeed: 3
+  windDirection: 270
+  windGusts: 0.33
+  longShotDistance: 450
+  challengeRules:
+  - kind: 8
+    value: 0
+  - kind: 9
+    value: 0
+  calmDownSeconds: 45
+  focusTimerSeconds: 240

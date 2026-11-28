@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The tall picture on the installer's welcome and finish pages. Rendered to PNG with headless Edge by
+     make-art.ps1 (164x314 at 100%, plus 150/200/250% copies). The photo is a real in-game shot. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Fredoka; src: url("../../../Assets/_Game/UI/Fonts/Fredoka-SemiBold.ttf"); }
+@font-face { font-family: Nunito; src: url("../../../Assets/_Game/UI/Fonts/Nunito-Bold.ttf"); font-weight: 700; }
+html, body { margin: 0; width: 164px; height: 314px; overflow: hidden; background: #FFF6E8; }
+.shot { position: absolute; inset: 0; background: url("../../../Branding/Screenshots/rooftop_mood.png") no-repeat;
+        background-size: auto 314px; background-position: -300px 0; }
+.fade { position: absolute; inset: 0;
+        background: linear-gradient(#FFF6E8 0, rgba(255,246,232,.92) 30%, rgba(255,246,232,0) 52%); }
+.logo { position: absolute; left: 0; top: 20px; width: 164px; text-align: center; }
+.logo img { width: 58px; height: 58px; display: block; margin: 0 auto 6px; }
+.name { font: 22px/1.05 Fredoka, sans-serif; color: #4A3326; letter-spacing: .2px; }
+.tag { margin-top: 6px; font: 700 8.5px Nunito, sans-serif; color: #B8742A; letter-spacing: 1.6px; text-transform: uppercase; }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+          background: linear-gradient(rgba(74,51,38,0), rgba(74,51,38,.18)); }
+</style></head><body>
+<div class="shot"></div><div class="fade"></div><div class="ground"></div>
+<div class="logo">
+  <img src="../../../Branding/TeaAndCrosshairs-LogoKit/svg/symbol/tea-and-crosshairs-symbol-color.svg" alt="">
+  <div class="name">Tea &amp;<br>Crosshairs</div>
+  <div class="tag">A cozy sniper game</div>
+</div>
+</body></html>

@@ -1,0 +1,5 @@
+# Files are stored exactly as they are on disk: no line-ending changes anywhere (Unity writes its own)
+* -text
+
+# Unity's generated meshes are text, but nothing a person reads: no line-by-line comparison for them
+Assets/_Game/Generated/**/*.asset -diff linguist-generated

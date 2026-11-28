@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tea &amp; Crosshairs presentation board</title>
+<!-- 7g: the logo kit board rebuilt from real game pictures (Branding/Screenshots). Rendered to PNG with headless Edge. -->
+<style>
+  @font-face { font-family: "Fredoka"; src: url("../../../Assets/_Game/UI/Fonts/Fredoka-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Nunito"; src: url("../../../Assets/_Game/UI/Fonts/Nunito-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Nunito"; src: url("../../../Assets/_Game/UI/Fonts/Nunito-Bold.ttf"); font-weight: 700; }
+  :root {
+    --cocoa: #4A3326; --honey: #E3A04F; --glint: #F2C27E; --terra: #E07B39; --cream: #FFF6E8; --paper: #F3E6D0;
+    --card: #FBF1E2; --line: #EBDDC6; --muted: #8A7262;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 1240px; background: var(--paper); color: var(--cocoa); font-family: "Nunito", sans-serif; padding: 40px; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; height: 84px; margin-bottom: 26px; }
+  header img { height: 64px; }
+  header p { width: 520px; text-align: right; font-size: 15px; line-height: 1.45; color: var(--muted); }
+  .grid { display: grid; gap: 22px; }
+  .row1 { grid-template-columns: 1006px 1fr; height: 470px; }
+  .row2 { grid-template-columns: 620px 492px 1fr; height: 300px; margin-top: 22px; }
+  .row3 { grid-template-columns: 750px 1fr; height: 230px; margin-top: 22px; }
+  .panel { position: relative; border-radius: 22px; overflow: hidden; background: var(--card); }
+  .shot { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .tag { position: absolute; left: 14px; bottom: 14px; background: var(--cream); color: var(--cocoa); font: 700 11.5px "Nunito"; letter-spacing: .09em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; }
+  .tag.dark { background: #5C4434; color: var(--cream); }
+  .tag.top { top: 14px; bottom: auto; }
+  .credit { position: absolute; right: 14px; bottom: 14px; color: var(--cream); font: 700 11px "Nunito"; letter-spacing: .06em; opacity: .9; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+
+  /* Title screen */
+  .title-card { position: absolute; right: 42px; top: 112px; width: 360px; height: 246px; background: var(--cream); border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; box-shadow: 0 10px 30px rgba(74,51,38,.18); }
+  .title-card .mark { width: 92px; }
+  .title-card .word { width: 290px; }
+  .chip { background: var(--honey); color: var(--cocoa); font: 700 14px "Nunito"; padding: 7px 18px; border-radius: 999px; }
+
+  /* Desktop icon */
+  .desk { background: linear-gradient(170deg, #F2C78A 0%, #E39A55 55%, #C8703B 100%); }
+  .desk h3 { position: absolute; top: 34px; width: 100%; text-align: center; font: 600 21px "Fredoka"; color: var(--cream); }
+  .dock { position: absolute; left: 55px; right: 55px; top: 170px; height: 128px; border-radius: 26px; background: rgba(255,246,232,.35); display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .dock span { width: 64px; height: 64px; border-radius: 16px; background: rgba(200,140,100,.45); }
+  .dock img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 16px rgba(74,51,38,.3); }
+
+  /* Store capsule */
+  .store { display: grid; grid-template-columns: 310px 1fr; background: var(--cream); }
+  .store .pic { position: relative; }
+  .store .txt { padding: 50px 28px 0 28px; }
+  .store .txt img { height: 46px; margin-bottom: 22px; }
+  .store .txt p { font-size: 15px; line-height: 1.5; color: #6E5646; margin-bottom: 16px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills span { background: var(--paper); font: 700 12px "Nunito"; padding: 5px 11px; border-radius: 999px; }
+
+  /* Journal page */
+  .journal { background: var(--cream) repeating-linear-gradient(to bottom, transparent 0 33px, var(--line) 33px 34px); padding: 26px 30px; }
+  .journal small { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .journal h4 { font: 600 22px "Fredoka"; margin-bottom: 10px; }
+  .journal p { font-size: 15px; line-height: 34px; }
+  .stamp { position: absolute; right: 26px; bottom: 34px; width: 132px; height: 132px; border: 3px solid var(--terra); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); }
+  .stamp img { width: 62px; }
+  .stamp b { font: 700 11px "Nunito"; color: var(--terra); letter-spacing: .1em; margin-top: 4px; }
+
+  /* Loading */
+  .loading { background: var(--cocoa); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  .loading img.mark { width: 66px; }
+  .loading img.word { width: 210px; }
+  .dots { display: flex; gap: 10px; margin-top: 6px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--honey); }
+  .dots i:last-child { background: none; border: 2px solid var(--honey); }
+
+  .hudcut { position: absolute; left: 22px; bottom: 22px; width: 250px; height: 79px; border-radius: 16px; background: url('../scope_card.png') -33px -787px / 1600px auto; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+
+  /* Browser tab */
+  .browser { background: #EBDCC4; padding: 34px 34px 0; }
+  .window { border-radius: 14px; overflow: hidden; background: var(--cream); box-shadow: 0 4px 14px rgba(74,51,38,.08); }
+  .tabs { background: #DCC8A9; height: 46px; display: flex; align-items: flex-end; padding-left: 12px; gap: 6px; }
+  .tabs div { height: 36px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; border-radius: 10px 10px 0 0; color: #7A6252; }
+  .tabs div.on { background: var(--cream); color: var(--cocoa); font-weight: 700; }
+  .tabs img { width: 16px; }
+  .window .page { height: 86px; display: flex; align-items: center; padding-left: 26px; }
+  .window .page img { height: 40px; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../../TeaAndCrosshairs-LogoKit/svg/lockup/tea-and-crosshairs-horizontal-color.svg" alt="Tea &amp; Crosshairs">
+    <p>Logo kit presentation, now with real pictures from the game. The Teacup Scope mark where it will live: title screen, desktop, store page, journal, loading screen, HUD and a browser tab.</p>
+  </header>
+
+  <div class="grid row1">
+    <div class="panel">
+      <div class="shot" style="background-image:url('../rooftop_mood.png'); background-position: 50% 62%;"></div>
+      <div class="title-card">
+        <img class="mark" src="../../TeaAndCrosshairs-LogoKit/svg/symbol/tea-and-crosshairs-symbol-color.svg" alt="">
+        <img class="word" src="../../TeaAndCrosshairs-LogoKit/svg/wordmark/tea-and-crosshairs-wordmark-color.svg" alt="Tea &amp; Crosshairs">
+        <span class="chip">Press any button</span>
+      </div>
+      <span class="tag">Title screen</span>
+      <span class="credit">In game · Rooftop Training</span>
+    </div>
+    <div class="panel desk">
+      <h3>Ready for tonight's contract</h3>
+      <div class="dock"><span></span><img src="../../TeaAndCrosshairs-LogoKit/icons/tea-and-crosshairs-app-icon-256.png" alt=""><span></span><span></span></div>
+      <span class="tag">Desktop icon</span>
+    </div>
+  </div>
+
+  <div class="grid row2">
+    <div class="panel store">
+      <div class="pic">
+        <div class="shot" style="background-image:url('../hero_L03_HarborDocks.png'); background-position: 62% 50%;"></div>
+        <span class="tag">Store capsule</span>
+      </div>
+      <div class="txt">
+        <img src="../../TeaAndCrosshairs-LogoKit/svg/lockup/tea-and-crosshairs-horizontal-color.svg" alt="Tea &amp; Crosshairs">
+        <p>A cozy sniper game. Sit on a sunny rooftop, find the one person from the dossier, take one calm shot.</p>
+        <div class="pills"><span>Cozy</span><span>Offline</span><span>Low-poly</span><span>Controller</span></div>
+      </div>
+    </div>
+    <div class="panel journal">
+      <small>Fri 30 Oct 2026 · Calm</small>
+      <h4>Harbor Docks</h4>
+      <p>Foreman Brandt, 367 m, a headshot.<br>1 shot fired. Watched for 1 s.<br>People ran for the doorways.</p>
+      <div class="stamp"><img src="../../TeaAndCrosshairs-LogoKit/svg/symbol/tea-and-crosshairs-symbol-cocoa.svg" alt=""><b>ONE SHOT</b></div>
+      <span class="tag">Journal page</span>
+    </div>
+    <div class="panel loading">
+      <img class="mark" src="../../TeaAndCrosshairs-LogoKit/svg/symbol/tea-and-crosshairs-symbol-white.svg" alt="">
+      <img class="word" src="../../TeaAndCrosshairs-LogoKit/svg/wordmark/tea-and-crosshairs-wordmark-white.svg" alt="Tea &amp; Crosshairs">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <span class="tag dark">Loading screen</span>
+    </div>
+  </div>
+
+  <div class="grid row3">
+    <div class="panel">
+      <div class="shot" style="background-image:url('../scope_card.png'); background-size: 1500px auto; background-position: -375px -307px;"></div>
+      <!-- the game's own HUD card, cut from the same screenshot -->
+      <div class="hudcut"></div>
+      <span class="tag top">In-game HUD card</span>
+      <span class="credit">In game · the old street, 12×</span>
+    </div>
+    <div class="panel browser">
+      <div class="window">
+        <div class="tabs"><div class="on"><img src="../../TeaAndCrosshairs-LogoKit/svg/tea-and-crosshairs-favicon.svg" alt="">Tea &amp; Crosshairs</div><div>New tab</div></div>
+        <div class="page"><img src="../../TeaAndCrosshairs-LogoKit/svg/lockup/tea-and-crosshairs-horizontal-color.svg" alt=""></div>
+      </div>
+      <span class="tag">Favicon in a browser tab</span>
+    </div>
+  </div>
+</body>
+</html>

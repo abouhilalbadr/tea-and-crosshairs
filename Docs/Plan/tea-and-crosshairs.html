@@ -1,0 +1,689 @@
+<title>Tea &amp; Crosshairs Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one calm reading column like a paper note on a desk; the game's own cream card, cocoa ink and rounded type */
+:root {
+  --paper: #f5efe3;          /* the desk */
+  --card: #fffaf1;           /* the HUD's cream card */
+  --ink: #3a2d24;            /* cocoa text */
+  --soft: #7b6a5b;           /* secondary text */
+  --line: #e6dccb;           /* hairlines */
+  --tea: #5f8f63;            /* sage: done, accents */
+  --tea-wash: #e4eedf;
+  --clay: #c9744f;           /* terracotta: in progress */
+  --clay-wash: #f6e3d7;
+  --sky: #5b86a6;            /* dusk blue: planned */
+  --sky-wash: #e3ebf2;
+  --shadow: 0 1px 2px rgba(58,45,36,.06), 0 6px 20px rgba(58,45,36,.06);
+  --display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1d1916; --card: #27211d; --ink: #f1e6d6; --soft: #b9a895; --line: #3a312a;
+  --tea: #8fbf8a; --tea-wash: #2c3a2b; --clay: #e3966f; --clay-wash: #3d2a20; --sky: #8fb4d1; --sky-wash: #23303b;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #1d1916; --card: #27211d; --ink: #f1e6d6; --soft: #b9a895; --line: #3a312a;
+  --tea: #8fbf8a; --tea-wash: #2c3a2b; --clay: #e3966f; --clay-wash: #3d2a20; --sky: #8fb4d1; --sky-wash: #23303b;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.65 var(--body); margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -.01em; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0; }
+a { color: var(--tea); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--tea); outline-offset: 3px; border-radius: 6px; }
+code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .86em; background: var(--line); padding: .05em .35em; border-radius: 5px; }
+.muted { color: var(--soft); }
+.small { font-size: .9rem; }
+
+/* Header */
+header { display: grid; gap: 14px; margin-bottom: 36px; }
+.mark { display: flex; align-items: center; gap: 12px; color: var(--soft); font-family: var(--display); font-weight: 500; font-size: .95rem; }
+.mark svg { width: 34px; height: 34px; flex: none; }
+.lede { font-size: 1.1rem; max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .85rem; color: var(--soft); white-space: nowrap; }
+.chip b { color: var(--ink); font-weight: 700; }
+
+/* Contents */
+nav.toc { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 22px; margin-bottom: 44px; }
+nav.toc ol { margin: 8px 0 0; padding: 0; list-style: none; columns: 2 220px; column-gap: 28px; }
+nav.toc li { break-inside: avoid; padding: 3px 0; }
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover { color: var(--tea); }
+nav.toc .n { color: var(--soft); font-variant-numeric: tabular-nums; display: inline-block; width: 1.6em; }
+
+section { margin-top: 56px; display: grid; gap: 16px; scroll-margin-top: 16px; }
+section > p, section > ul { max-width: 65ch; }
+.eyebrow { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 700; }
+
+/* Progress strip: one bead per milestone */
+.track { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.bead { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: .78rem; color: var(--soft); min-width: 0; }
+.bead i { width: 100%; height: 10px; border-radius: 999px; background: var(--line); display: block; }
+.bead.done i { background: var(--tea); }
+.bead.now i { background: linear-gradient(90deg, var(--clay) 62%, var(--line) 62%); }
+.bead.next i { background: transparent; border: 1.5px dashed var(--clay); }
+.bead b { font-family: var(--display); font-weight: 600; color: var(--ink); font-size: .95rem; }
+@media (max-width: 520px) { .track { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 14px; } }
+
+/* Cards and notes */
+.note { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 20px 22px; display: grid; gap: 10px; }
+.next { border: 1.5px dashed var(--clay); box-shadow: none; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+.grid2 .note { padding: 16px 18px; }
+.loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--display); font-weight: 500; }
+.loop span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.loop em { color: var(--soft); font-style: normal; }
+
+/* Definition rows (decisions, data) */
+dl.rows { margin: 0; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 6px 22px; }
+dl.rows div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+dl.rows div:first-child { border-top: 0; }
+dl.rows dt { font-weight: 700; }
+dl.rows dd { margin: 0; color: var(--ink); min-width: 0; }
+@media (max-width: 560px) { dl.rows div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Tables */
+.table { overflow-x: auto; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 700; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+
+/* Pictures */
+figure { margin: 0; display: grid; gap: 8px; }
+figure img { width: 100%; height: auto; border-radius: 14px; display: block; background: var(--line); aspect-ratio: 16 / 9; object-fit: cover; }
+figcaption { font-size: .86rem; color: var(--soft); }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+/* Levels */
+.levels { display: grid; gap: 12px; }
+.level { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 20px; display: grid; gap: 8px; }
+.level header { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.level .no { font-family: var(--display); color: var(--soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.level .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.range { position: relative; height: 8px; background: var(--line); border-radius: 999px; margin: 4px 0 2px; }
+.range span { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--sky); }
+.level dl { margin: 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 4px 12px; font-size: .93rem; }
+.level dt { color: var(--soft); }
+.level dd { margin: 0; min-width: 0; }
+
+/* Roadmap */
+.status { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.s-done { background: var(--tea-wash); color: var(--tea); }
+.s-now { background: var(--clay-wash); color: var(--clay); }
+.s-plan { background: var(--sky-wash); color: var(--sky); }
+details.ms { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+details.ms > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; }
+details.ms > summary::-webkit-details-marker { display: none; }
+details.ms > summary h3 { font-size: 1.08rem; }
+details.ms > summary .sub { grid-column: 1 / -1; font-size: .9rem; color: var(--soft); }
+details.ms > summary::after { content: ""; }
+details.ms[open] > summary { border-bottom: 1px solid var(--line); }
+.steps { padding: 6px 20px 18px; display: grid; gap: 0; counter-reset: none; }
+.step { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step .id { font-family: var(--display); font-weight: 600; color: var(--soft); padding-top: 1px; }
+.step .body { display: grid; gap: 6px; min-width: 0; }
+.step .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: 700; }
+.step ul { margin: 0; padding-left: 1.1em; }
+.step li { margin: 2px 0; }
+.where { font-size: .88rem; color: var(--soft); }
+ol.how { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; max-width: 65ch; }
+
+/* Code tree */
+pre.tree { margin: 0; overflow-x: auto; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 18px 22px; font: .84rem/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink); }
+
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="mark">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 22h5M27 22h5M20 10v5M20 29v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15 6c1.5 1.5-1 2.5.5 4M21 4.5c1.5 1.5-1 2.5.5 4" fill="none" stroke="var(--tea)" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="22" r="2" fill="var(--clay)"/></svg>
+    Tea &amp; Crosshairs · the game plan
+  </div>
+  <h1>A cosy sniper game for slow evenings</h1>
+  <p class="lede">You sit on a sunny rooftop with a cup of tea, watch a little low-poly town go about its day, find the one person from the dossier, and take one calm shot when the moment is right. No timers, no fail screens, no leaderboards. Twenty minutes or an hour, every day.</p>
+  <div class="facts">
+    <span class="chip">Engine <b>Unity 6 · URP</b></span>
+    <span class="chip">Play <b>Windows PC</b></span>
+    <span class="chip">Input <b>Mouse · Xbox · PlayStation</b></span>
+    <span class="chip">Content <b>8 places + a daily</b></span>
+    <span class="chip">Tests <b>181 Play Mode</b></span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <span class="eyebrow">Contents</span>
+  <ol>
+    <li><a href="#now"><span class="n">1</span>Where we are</a></li>
+    <li><a href="#next"><span class="n">2</span>Next steps, in detail</a></li>
+    <li><a href="#roadmap"><span class="n">3</span>Build roadmap</a></li>
+    <li><a href="#game"><span class="n">4</span>The game</a></li>
+    <li><a href="#decisions"><span class="n">5</span>Agreed decisions</a></li>
+    <li><a href="#look"><span class="n">6</span>Look and feel</a></li>
+    <li><a href="#ritual"><span class="n">7</span>Daily ritual</a></li>
+    <li><a href="#controls"><span class="n">8</span>Controls</a></li>
+    <li><a href="#systems"><span class="n">9</span>Sniper systems</a></li>
+    <li><a href="#npcs"><span class="n">10</span>People and alert</a></li>
+    <li><a href="#journal"><span class="n">11</span>Journal stamps</a></li>
+    <li><a href="#levels"><span class="n">12</span>The eight levels</a></li>
+    <li><a href="#art"><span class="n">13</span>Art sources</a></li>
+    <li><a href="#code"><span class="n">14</span>Code structure</a></li>
+    <li><a href="#setup"><span class="n">15</span>Setting up on a new PC</a></li>
+    <li><a href="#notv1"><span class="n">16</span>Not in version 1</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="now">
+  <span class="eyebrow">1 · Where we are</span>
+  <h2>The Windows game and its trailer are finished; mobile is next</h2>
+  <div class="track" role="img" aria-label="Milestones 0 to 7 done, milestone 8 (mobile) up next">
+    <div class="bead done"><i></i><b>0</b>Install</div>
+    <div class="bead done"><i></i><b>1</b>Level 1</div>
+    <div class="bead done"><i></i><b>2</b>Feel</div>
+    <div class="bead done"><i></i><b>3</b>Cosy layer</div>
+    <div class="bead done"><i></i><b>4</b>Levels 2–4</div>
+    <div class="bead done"><i></i><b>5</b>Levels 5–8</div>
+    <div class="bead done"><i></i><b>6</b>Art</div>
+    <div class="bead done"><i></i><b>7</b>Polish</div>
+    <div class="bead next"><i></i><b>8</b>Mobile</div>
+  </div>
+  <p>The whole game is playable from the safehouse to the journal: eight story chapters, a daily contract that travels between finished places, curiosities to spot and a practice range. Milestone 6 closed on 30 Oct 2026: all eight places, every daily place and every vehicle now wear real models, with a painted sky and towns that run to the horizon. The final check rebuilt everything and ran the full test suite: <b>179 passed, 0 failed</b> (2 of Unity's own input tests are always skipped).</p>
+  <p class="muted small">A tour from one vantage point in each place. 36 pictures (a wide view and a scope view from every point) are in <code>Art/ScopeTour/</code>.</p>
+  <div class="shots">
+    <figure><img src="img/tour_l1.jpg" alt="Rooftop Training: the old street from the rooftop" loading="lazy"><figcaption>01 · Rooftop Training</figcaption></figure>
+    <figure><img src="img/tour_l2.jpg" alt="Market Square: stalls, fountain and the town around it" loading="lazy"><figcaption>02 · Market Square</figcaption></figure>
+    <figure><img src="img/tour_l3.jpg" alt="Harbor Docks: containers, the ship and the sea" loading="lazy"><figcaption>03 · Harbor Docks</figcaption></figure>
+    <figure><img src="img/tour_l4.jpg" alt="Grand Hotel: the facade, the terrace and the park" loading="lazy"><figcaption>04 · Grand Hotel</figcaption></figure>
+    <figure><img src="img/tour_l5.jpg" alt="Mountain Pass: switchback road, crags and pines" loading="lazy"><figcaption>05 · Mountain Pass</figcaption></figure>
+    <figure><img src="img/tour_l6.jpg" alt="Rain District: neon signs and the canal at night" loading="lazy"><figcaption>06 · Rain District</figcaption></figure>
+    <figure><img src="img/tour_l7.jpg" alt="Embassy Gala: the gardens, the gazebo and the square" loading="lazy"><figcaption>07 · Embassy Gala</figcaption></figure>
+    <figure><img src="img/tour_l8.jpg" alt="The Dam: the dam wall, the canyon and the helipad" loading="lazy"><figcaption>08 · The Dam</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="next">
+  <span class="eyebrow">2 · Next steps, in detail</span>
+  <h2>Milestone 7: polish and a real Windows build</h2>
+  <p>Each step ends with a stop so you can try it before the next one starts. I check every step myself first: pictures, frame time and the tests that the step touches. The full test suite runs once, at the end, in 7i.</p>
+  <div class="note next">
+    <h3>Two rules for every polish step</h3>
+    <ul>
+      <li><b>Gameplay stays put.</b> Polish changes how things look and sound, never where people walk, what blocks a shot or how bullets fly, so the 181 tests keep meaning the same thing.</li>
+      <li><b>Measured in the real game.</b> Frame times are taken from the Windows build, not the editor, whose numbers jump from 4 to 60 ms for the same view.</li>
+    </ul>
+  </div>
+
+  <details class="ms">
+    <summary><h3>7a · Speed check (test build)</h3><span class="status s-done">Done</span><span class="sub">A throwaway Windows build to measure every place, before the polish</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">The test build and its speed run <span class="status s-done">Done</span></span><ul><li>Started with <code>-speedcheck</code>, the game visits every place and vantage point by itself at 1080p, times the frames and writes <code>speedcheck.csv</code>; a slow view is broken down part by part. Your save is never touched</li><li>First result: every place under 9 ms except the Embassy Gala, at up to 45 ms (about 22 frames a second)</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">Lighter geometry <span class="status s-done">Done</span></span><ul><li>Our flat-coloured models stored extras only textured games need. Every generated mesh now keeps just its shape and the way its faces point: 10.6 GB of geometry down to 3.1 GB, and the build from <b>11.6 GB to 4.1 GB</b>, with no visible change</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Cheap shadows for the filler towns <span class="status s-done">Done</span></span><ul><li>The Gala's 907 filler houses cast their shadows with all their windows, drawn up to five times a frame. Now an invisible plain box casts the same shadow, in all 11 town levels</li><li>The Gala: 34.7 / 23.4 / 34.3 ms became <b>5.5 / 9.3 / 6.9 ms</b>; every other place 1.4–3.7 ms. All under the 16.7 ms of 60 frames a second</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7b · Shot feel</h3><span class="status s-done">Done</span><span class="sub">From your questions on 30 Oct 2026</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">Bullet cam <span class="status s-done">Done</span></span><ul><li>A small copper-and-brass bullet model; the white streak is gone from the ride (a faint wake stays through the scope)</li><li>The camera rides just behind and beside the bullet and slowly circles it, with a whoosh of air made in code</li><li>Faster, as you asked: about 3 s in all. Slow motion eases in, is picked so every ride lasts about 1.6 s (the 800 m Dam shots no longer take 12 s), and slows a touch in the last metres</li><li>Then time eases back to normal while the camera watches the fall from a few metres away. Fire still skips it</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">How people fall <span class="status s-done">Done</span></span><ul><li>Our Fall clip now plays: the knees buckle and the person falls backwards onto their back, landing with the soft thud</li><li>If a bench or wall is behind them, they twist up to 90° towards open ground as they go down</li><li>Their hit boxes follow the body, so a lying body can still be found and seen; anyone riding in a car still slumps in place</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Hit marker <span class="status s-done">Done early</span></span><ul><li>Still no blood. A hit on a person now puffs a little cloud of lint and cream cloth scraps out of the clothes, which drift down and fade; it reads through the scope like the old dust puff</li><li>When they land there's a soft, dull thud, heard late and quieter the further away they are</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7c · The practice range</h3><span class="status s-done">Done</span><span class="sub">The last place that was still grey shapes</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">Dress the range <span class="status s-done">Done</span></span><ul><li>Your rooftop in the town kit with the teacup and plant on the parapet, the real water tower, a balcony on the third position</li><li>A little cabin and a clipped hedge as the cover, cream distance boards at 100, 150, 220 and 300 m, a mown firing lane</li><li>Hedged fields either side, trees and woods in clumps, hills on the horizon. Every dummy, distance and eye height is unchanged; only the planned cover blocks a view</li></ul><figure><img src="img/range.jpg" alt="The practice range through the scope: distance boards, orange dummies, a cabin and a hedge, hedgerows and woods" loading="lazy"><figcaption>The range through the scope from the rooftop</figcaption></figure></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7d · Final lighting per place</h3><span class="status s-done">Done</span><span class="sub">Each place's own time of day</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">A mood for each place <span class="status s-done">Done</span></span><ul><li>Each place has its own sun height and colour, ambient light, haze, sky and colour grade: morning gold at the market, a sea breeze at the harbour, an evening toast at the hotel, a crisp mountain afternoon, a sunset gala, the dam at dusk, a soft morning on the range. The old street keeps its late-afternoon gold, and the Rain District its stormy night</li><li>Every sun sits behind or beside the vantage points, never in the scope; the daily places wear their level's mood</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">Checked through the scope <span class="status s-done">Done</span></span><ul><li>Each target looked at at 12× from the first position. The first sunset and dusk haze washed out people at 280–850 m, so it now starts further out; the gazebo guests and the Broker's group read clearly again</li></ul><figure><img src="img/moods.jpg" alt="Eight views, one per place: late-afternoon street, morning market, bright harbour, evening hotel park, crisp mountain, stormy night district, sunset gala, dam at dusk" loading="lazy"><figcaption>The eight moods, from each place's first position</figcaption></figure></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7e · Final sounds</h3><span class="status s-done">Done</span><span class="sub">CC0 only, each download approved by you</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">The rifle <span class="status s-done">Done</span></span><ul><li>A real bolt-action shot, a Lee-Enfield .303 (kyles on Freesound, CC0), replaces the shotgun recording</li><li>Each place has its own echo: a quick slap in the streets, a tight one in the market square, a faint one over the harbour, a long roll off the mountain and the canyon, a soft one across the range's fields</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">Each place's ambience <span class="status s-done">Done</span></span><ul><li>Already there: town, market chatter, gulls and wind, mountain, rain and thunder, gala talk, canyon wind</li><li>New: a café terrace under the hotel's town sound, the spillway's distant roar at the dam (a torrent with its highs rolled off), and the countryside's morning birds on the range (all BigSoundBank, CC0)</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7f · Menus polish</h3><span class="status s-done">Done</span><span class="sub">The safehouse, settings, journal and the ending</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">Soft scene changes <span class="status s-done">Done</span></span><ul><li>Going between the safehouse, a level and the journal now fades through a warm dark brown, sound and picture together, instead of cutting</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">A Display tab in Settings <span class="status s-done">Done</span></span><ul><li>Fullscreen or a window, the screen size, and a frame limit (60 by default, kind to a laptop; 30, 120 or none)</li><li>Five tabs now: Aiming, Controller, Display, Sound, Help; the same card in the safehouse and the pause menu</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Dossiers and the ending <span class="status s-done">Done</span></span><ul><li>Each dossier's time of day matches its new light (morning, sea breeze, evening, clear afternoon, sunset, dusk)</li><li>After The Dam the journal opens on the epilogue, with a "Thank you for playing" page facing it</li></ul></div></div>
+      <div class="step"><span class="id">4</span><div class="body"><span class="title">Esc that does what it says <span class="status s-done">Done</span></span><ul><li>Found by a new test after your question: in the safehouse, Esc opened Settings but Esc again closed and re-opened it in the same moment, so only the Back button worked. Now Esc opens, Esc closes; the same fix for Esc in a level's pause menu. Two new tests cover both</li></ul></div></div>
+      <div class="step"><span class="id">5</span><div class="body"><span class="title">Safer checks <span class="status s-done">Done</span></span><ul><li>Found while checking: my Play Mode checks could write to your real save (Unity's script reload wiped the test setting). Now they use a separate preview folder that survives the reload; your progress was untouched</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7g · Presentation pictures from the real game</h3><span class="status s-done">Done</span><span class="sub">No AI-made images: every pixel rendered by the game</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">A set of screenshots <span class="status s-done">Done</span></span><ul><li>One 4K aerial picture per place and the range, from a photo camera placed by script. The Mountain Pass, the Gala and the Dam got a second, better angle (the peaks, the guests, the crest walk)</li><li>Six close moments with the game's own UI, played for real in the preview save: the dossier, a curiosity spotted at 12×, the bullet cam at 367 m, the fall, the journal card (one shot, clean) and the journal book in the safehouse</li></ul><figure><img src="img/real-shots.jpg" alt="Nine aerial pictures, one per place and the range, and six moments: dossier, curiosity, bullet cam, the fall, journal card, journal book" loading="lazy"><figcaption>Every picture side by side, in <code>Branding/Screenshots/</code></figcaption></figure></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">The presentation board, remade <span class="status s-done">Done</span></span><ul><li>Same layout as the logo kit board, with the painted pictures swapped for real ones: the rooftop with the tea for the title screen, the harbour for the store capsule, the real HUD card on the scope, and a journal page with the game's own words</li><li>Now <code>tea-and-crosshairs-presentation-board.png</code> in the logo kit; the first, painted board is kept beside it as <code>…-mockup.png</code></li></ul><figure><img src="img/board.jpg" alt="The logo kit presentation board built from real game pictures: title screen, desktop icon, store capsule, journal page, loading screen, HUD card, browser tab" loading="lazy"><figcaption>The board, rendered from a page that uses the logo kit and the game's fonts</figcaption></figure></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Fixed on the way <span class="status s-done">Done</span></span><ul><li>From your question: the floor beside the flag on the clock tower flickered because the stone top and the floor were both at exactly 24.0 m. The floor is 1 cm higher now (Market and the daily Market)</li><li>The Console's "Cannot combine… vertex normal format" warning is gone: the lighter meshes from 7a can't be merged by Unity's static batching, so that's switched off for them in every scene</li></ul></div></div>
+      <div class="step"><span class="id">4</span><div class="body"><span class="title">Two bugs found while shooting, fixed <span class="status s-done">Done</span></span><ul><li><b>Bullet cam on a walking target.</b> It used to decide by flying the shot against where people stood at that moment, so a shot led in front of a walker never counted. Now it notes everyone near the line of fire, looks again one frame later to see how fast each is moving (on foot, on a rail or in a car), and flies the shot against where they'll be. Checked at the harbour: Brandt walking at 1.3 m/s, 367 m, aimed 0.6 m ahead: the ride plays and he goes down</li><li><b>"Is hiding" after the kill.</b> The street note named the first target it found, even one already down. Now it only names a target still standing; otherwise it just says the people are running for the doorways (and, with two targets, it names the one left)</li><li>Three new tests (a led shot meets a walker; his old spot no longer stops a shot; no "hiding" once the target is down). One older test now waits for the move to the lighthouse to finish instead of a fixed 2.4 s, after it failed once on a slow first load. The affected classes all pass: 40 tests</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7h · Trailer and gameplay video</h3><span class="status s-done">Done</span><span class="sub">Approved 30 Oct 2026: <code>Branding/Video/trailer.mp4</code> and <code>gameplay.mp4</code></span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">Recording set-up <span class="status s-done">Done</span></span><ul><li>Unity's free Recorder package (com.unity.recorder 5.1.7, added with your OK) to capture the game at 1080p and 60 frames a second; editor only, not in the game</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">The trailer, first cut (78 s) <span class="status s-plan">Replaced by v2</span></span><ul><li>Approved on 30 Oct 2026 (<code>Branding/Video/trailer-script.md</code>), to <i>Catmint</i> by Kistol (CC0): the safehouse, the dossier ("Every day, one contract."), the eight places ("Eight places. One calm shot each."), the scope finding Brandt ("Find the one person from the dossier."), a held breath, the shot and the bullet cam, a curiosity ("Notice the little things."), the journal ("A scrapbook, not a scoreboard."), the logo</li><li>Played inside the real game by a small director script and filmed by the Recorder at a fixed 60 frames a second (1920×1080, with sound), so loading and slow frames never show and the bullet cam's slow motion records as it plays. Menu: <i>SniperGame › Video › Record Trailer</i></li><li>Found while recording, fixed: a side-on target shot through the arm into the chest is a kill, but the bullet cam's prediction counted only the arm, so no ride played. It now uses the bullet's own rule; a new test covers it (rifle tests 13/13)</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">The trailer v2, 58 s in 4K <span class="status s-now">For your review</span></span><ul><li>Your review of the first cut: low quality, and not a trailer. It was all slow, high aerial drifts at plain 1080p: a tour, not a trailer</li><li>v2 (approved script in <code>Branding/Video/trailer-script.md</code>): recorded in 4K at a high bitrate, cut on the beat of <i>First Light Particles</i> (Yoiyami, CC0). A cold open on the teacup with a shallow focus; eleven street-level cuts among real people in seven places ("A quiet town."); the crosshair over faces at the Gala, in the rain and at the dam ("One name."); the music falling away for a held breath; the shot with a closer, slower bullet cam ("One calm shot."); the journal page; the teacup and the logo</li><li>Two problems found and fixed while recording it: the script lost track of Brandt once it had stilled him, and once aimed at where he had been a moment before. A safety stop now ends any recording that runs past its length</li><li>Your review of v2: people merged together in several cuts, and "One name." unreadable on the dossier card. People who share a route start in the very same spot when a place loads (in play they spread out within seconds), and the trailer filmed them at once: now anyone standing inside someone else is stepped 1–2.5 m aside first. The captions have a soft dark shadow, and "One name." sits above the card. Re-recorded and checked</li></ul></div></div>
+      <div class="step"><span class="id">4</span><div class="body"><span class="title">A gameplay video, uncut, now in 4K <span class="status s-done">Done</span></span><ul><li>One whole contract, uncut, with only the game's own sound: the safehouse (kettle on, the town map), the fade to the harbour, the dossier, a look round, the scope finding Brandt and following him until he stops at his crates, a held breath, one shot and the bullet cam, the journal page, home to the journal book</li><li>Shorter than the 3–5 minutes planned because Brandt reached his crates quickly; it can be recorded again to wait through a whole round. Menu: <i>SniperGame › Video › Record Gameplay</i></li></ul></div></div>
+      <div class="step"><span class="id">5</span><div class="body"><span class="title">Things in people's hands <span class="status s-done">Done</span></span><ul><li>From your review: glasses, cigarettes, umbrellas and the briefcase didn't sit in the hands. Fixed so far, in the game (not only the trailer): a pose for each, found by measuring the real character models (a glass upright by the stem at the chest, a cigarette between two fingers by the shoulder, an umbrella handle in the fist at the chest, a briefcase hanging from a closed fist), with each item placed from the finger bones so it stays in the hand. The briefcase is now a real model, not a grey box. People who start a level in the same spot step apart (the "merged" people). Full test suite after these: 187 passed, 0 failed</li><li><b>Your notes for next time</b> (reference pictures kept in <code>Art/References/HandHeld/</code>): the umbrella's <i>design</i> like your picture (green with a yellow trim, a curved wooden handle); the briefcase's design (brown leather, a flap, a brass clasp; the Gala's dossier calls it silver, to decide); and the cane held the right way, the hand resting on top of the crook with the tip on the ground</li><li><b>Done the same evening:</b> the umbrella's new shape (domed panels, a band round the edge, rib tips, a curved wooden handle; each keeps its own colour, so the story's yellow umbrella stays yellow); the briefcase with a flap and a brass clasp, kept silver; the cane with the hand resting on its crook and the tip on the ground. The briefcase now hangs clear of the leg and the skirt, and the Informant waits just out from under the café awning (his umbrella went up through it). Tests for every place touched pass</li><li>The trailer is recorded again, with "A cozy sniper game" below the name, for your final look</li></ul></div></div>
+      <div class="step"><span class="id">6</span><div class="body"><span class="title">A voice-over <span class="status s-done">Done</span></span><ul><li>Six short lines ("Pour yourself a cup. Take your time." … "Tea and Crosshairs."), read by MeloTTS's English voice through OpenVoice V2 (both MIT), set up on this PC in <code>Tools/</code> (not in the game). The music and each place's own sounds dip under every line. Script: <code>Branding/Video/voiceover-script.md</code></li><li>Cleaner cuts: no menu card or wrong view for a frame between places, and scope shots start with the scope already up</li></ul></div></div>
+      <div class="step"><span class="id">7</span><div class="body"><span class="title">Your look <span class="status s-done">Approved</span></span><ul><li><code>trailer.mp4</code> and <code>gameplay.mp4</code> (both recorded again after the fixes, 4K) are in <code>Branding/Video/</code>; the old cuts are deleted; any change to the cuts, and they record again in a couple of minutes</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>7i · The Windows game</h3><span class="status s-done">Done</span><span class="sub">Shared as an installer: <code>Builds/Installer/</code></span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">Name, icon and a clean build <span class="status s-done">Done</span></span><ul><li>The game is now called <b>Tea &amp; Crosshairs</b> (the window title) and wears the Teacup Scope icon; <code>TeaAndCrosshairs.exe</code>, 4.1 GB, built with 0 errors and 0 warnings from the menu <i>SniperGame › Build › Windows Game</i></li><li>The four test scenes (NpcTest, SampleScene, VehicleTest, NightTest) are left out of the game: 18 scenes. They stay in the editor's list, because the tests still use them</li><li>The new name moves the save folder, so your progress (save, journal, settings) is copied over by itself the first time; the old files stay as a backup. Two new tests check it never overwrites newer progress</li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">The full test suite <span class="status s-done">Done</span></span><ul><li><b>186 passed, 0 failed</b> (2 of Unity's own input tests are always skipped): 188 in all, 7 more than at the end of Milestone 6</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Speed check, after the new lighting <span class="status s-done">Done</span></span><ul><li>With no frame limit, most places went up about 1 ms with the new skies and colour grades from 7d (the safehouse 2.8 ms, the old street 3.5, the harbour 3.3, the Dam 2.4) and the evening Hotel from 3.6 to 4.5 ms. The Gala is the heaviest at 5.3–8.5 ms. All well under the 16.7 ms of 60 frames a second</li><li>In one long 6-minute run with no frame limit, the laptop's graphics card warmed up and some places read 8–18 ms (the Rain District, the Hotel, the daily Market); each re-checked cold came back to 3–5 ms. In play the default 60 fps limit keeps the card at about 17% busy</li></ul></div></div>
+      <div class="step"><span class="id">4</span><div class="body"><span class="title">First start on a fresh save <span class="status s-done">Done</span></span><ul><li>Started with a throwaway save folder (a new <code>-savefolder</code> option, so your progress wasn't touched): it opens in the safehouse, no errors in its log, and quits cleanly</li><li>The folder copies to any Windows PC as it is: the .exe, two support files and the data folder. The check reports are kept apart in <code>Builds/Reports-7i/</code></li></ul></div></div>
+      <div class="step"><span class="id">5</span><div class="body"><span class="title">People walk in the built game <span class="status s-done">Checked</span></span><ul><li>The game's log showed "no valid NavMesh" warnings, so the speed check now also counts, in every place of the built game, the people on their walking map and the ones walking. Everyone is on it in every place (the Mountain Pass's three car riders are off it on purpose, as in the editor), so the warnings are harmless: people switch on a moment before their walking map loads, then stand on it</li></ul></div></div>
+      <div class="step"><span class="id">6</span><div class="body"><span class="title">An installer to share the game <span class="status s-done">Done</span></span><ul><li>Rebuilt with every fix of 30 Oct, then packed with Inno Setup (free) into <code>Builds/Installer/TeaAndCrosshairs-Setup.exe</code> and <code>TeaAndCrosshairs-Setup-1.bin</code>: <b>238 MB</b> for the 4 GB game. Share both files together</li><li>It installs for the player's own Windows account (no admin needed), adds Start-menu and optional desktop shortcuts with the Teacup Scope icon, and a normal uninstaller; saves are left alone</li><li>Tested: a test install had all 231 game files, the game started without errors, and it uninstalled cleanly. The build folder itself was then deleted, as you asked</li><li>It isn't code-signed, so Windows shows "Windows protected your PC" the first time: <i>More info › Run anyway</i></li><li><b>A cozy look</b> (same evening): cream pages like the in-game cards, the rooftop teacup picture with the logo on the welcome and "Tea's ready." pages, the Teacup Scope icon on the others, and gentler wording. Checked page by page, then packed and test-installed again</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms" open>
+    <summary><h3>After release · Livelier people, comic moments, a bug report</h3><span class="status s-now">Under way</span><span class="sub">Asked for on 21 Nov 2026</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">1</span><div class="body"><span class="title">"The game never starts the next day" <span class="status s-now">Waiting for your friend's log files</span></span><ul><li>A friend's installed game wouldn't open the day after playing. I couldn't make it happen here: a fresh install opens normally on saves from earlier days (yours from 30 Oct, and a typical first day), and closing the window ends the game cleanly</li><li>So the cause is probably on that PC: Windows security quarantining the unsigned game a day later, a window opening on a screen that's no longer connected, or a crash at start. Needed: what they see, whether <i>TeaAndCrosshairs</i> shows in Task Manager, Windows Security's protection history, and <code>Player.log</code> + <code>Player-prev.log</code> from <code>AppData\LocalLow\DefaultCompany\Tea _ Crosshairs</code></li></ul></div></div>
+      <div class="step"><span class="id">2</span><div class="body"><span class="title">People who move like people <span class="status s-done">Built · for your look</span></span><ul><li><b>Smooth walking:</b> no braking at corners they only pass, wider and gentler turns, an easier start, and a pace that changes a little from stretch to stretch. People walk around the target and the guards, never into them</li><li><b>Life at stops:</b> heads turn to follow someone walking by, or wander along the street; in a longer stop most people lift a free hand and check the time; a passer-by now and then stops for a word with someone already standing there, and both nod along</li><li><b>Natural reactions:</b> a street no longer turns or runs as one. Each passer-by takes their own split second to turn to a gunshot and their own moment to run from an alarm; a few stand rooted for a second or two, some flinch and run with their heads down, everyone runs at their own speed, and half glance back once</li><li><b>Walking back in:</b> when the town calms down, the target steps back out of the doorway he left by, and passers-by follow one by one over the next few seconds. Nobody pops up in the middle of the street</li><li>The target's route, stops, pace and reactions are exactly as before: the game is still about watching and waiting for his still moment</li><li>Left out for now: sitting on benches (only two places have one, and the sitting pose was made for car seats) and shifting weight from foot to foot</li><li>Tests: the whole suite once (this touches every person in every place), one new test (passers-by don't all run in the same instant), and two tests updated for the new behaviour</li></ul></div></div>
+      <div class="step"><span class="id">2b</span><div class="body"><span class="title">Clothes, faces and "people made of squares" <span class="status s-done">Built · for your look</span></span><ul><li><b>Squares:</b> the cast was lit panel by panel, so through the scope everyone looked made of little squares. Their shading is now smooth, with crisp edges kept at hems and collars, and their clothes are matte</li><li><b>Faces:</b> every face had eyes and eyebrows but no mouth. Each head now has a small mouth, measured onto that head so it turns with it. (Every head already has a nose; it shows now that the shading is smooth)</li><li><b>Clothes:</b> the women's backpack was a grey cube, a cap was a flat disc, a tie was a flat bar: all three are now the real models. The punk outfit's ripped trousers showed skin through the holes: mended. Beige and peach tops, which made people look bare-chested, are replaced by ivory and dusty rose</li><li><b>More life:</b> people now walk over for a word with someone standing about much more often, look around more, check the time more, and shift their weight while they stand</li><li><b>The woman with the mohawk</b> wore half a crop top over a bare middle, low cargo trousers and platform boots, which read as broken clothes. She keeps her hair and now wears an everyday top, trousers and shoes (13 women across 6 places)</li><li><b>The police at the Mountain Pass:</b> one officer was that same woman, mohawk under her cap. Both officers now wear a security uniform: a black vest over a blue shirt, navy trousers with knee pads and a holster, boots, and tidy hair. They are bare-headed: the cap never sat right on these heads, so it is gone. In the level and in its daily contract</li><li>Every place is mended (19 scenes). Tests for every level, the alarm and the guards pass</li></ul></div></div>
+      <div class="step"><span class="id">2c</span><div class="body"><span class="title">Bare places and benches <span class="status s-done">Built · for your look</span></span><ul><li><b>Filled:</b> the Market Square (stalls down both sides, benches and trees round the fountain, lamps, café tables, big trees on the grass around it), the Harbor's quay (stacks of crates, single containers, lamps, benches), the Gala's lawn (more tables, benches, hedges, garden lamps, a few trees), the Hotel's avenue (lamps, trees and benches) and pines above the Mountain Pass's checkpoint; the same in each place's daily contract</li><li><b>Kept safe by a check, not by eye:</b> nothing goes on a spot where someone stops, by a doorway people run to, or on the target's walk; anything taller than a table is left out if it would hide the target's walk or a still moment from any of your positions. That is why the side of each place facing your rifle stays more open</li><li><b>Benches:</b> passers-by now sit down on a free bench for a while, then walk on; they get up at once if something happens</li><li>Not filled: the two streets, the Rain District and the Dam. Not measured again yet: the frame time, with about 200 new things on the quay</li><li>All 39 level tests pass with the new furniture</li></ul></div></div>
+      <div class="step"><span class="id">2e</span><div class="body"><span class="title">The Mountain Pass makes sense <span class="status s-done">Built · for your look</span></span><ul><li><b>What was wrong:</b> the mountain was one tilted slab on a flat plain, its edges showing; the snowy peaks were separate cones standing on that plain; the road ran between two rocks and came from nowhere; the valley was grass, a straight river and trees</li><li><b>One range:</b> the slope the road climbs now runs on up to a snowy crest of peaks and saddles. A spur comes down on the west and a buttress stands on the east, so both tunnels go into real rock, and the range curves round both ends of the valley</li><li><b>A road with a beginning and an end:</b> it comes up the valley from a village, crosses the river on a stone bridge and enters the west spur by a new lower tunnel; it comes out on the first row, climbs the two hairpins to the checkpoint, and leaves by the east tunnel for the pass</li><li><b>A valley that is lived in:</b> a winding river, the village with its church tower along the road, fields, and farms with barns up and down the valley</li><li><b>Kept exactly:</b> the three rows, the hairpins, the checkpoint, the convoy and your two positions. The slope between the tunnels is the same plane as before, and no ground, tree or building may come within 5 m of a line from either position to the roads or the checkpoint (none had to be lowered)</li><li>The same in the daily contract there. The six Mountain Pass tests and the daily-places test pass. From the mast it ran at about 186 frames a second in the Editor; it was not measured before the change, and there are about a sixth more pines than there were</li></ul></div></div>
+      <div class="step"><span class="id">2f</span><div class="body"><span class="title">Car windows you can see <span class="status s-done">Built · for your look</span></span><ul><li><b>What was wrong:</b> the cars always had window glass in the rules (the first bullet through a pane breaks it, loses a little speed and is knocked slightly off course; the crash is heard and the alert goes up), but it was drawn so faintly that the cabins looked open, as if a bullet could simply fly in</li><li><b>Now:</b> the glass is a stronger blue and every pane carries two slanting streaks of light, so you can see there is a window. You still see who sits behind it. When a pane breaks, the glass and its streaks go and the shards fall, as before</li><li><b>The metal stops bullets:</b> a shot used to go straight through the SUV's closed back and through any car's roof to whoever sat inside, because only the lower body and the windows stopped bullets (the cars drawn over the first grey boxes have far less glass than those had). Each car now has unseen blocks for the roof, the sides behind the side windows, the back round the rear window and the corners beside the windscreen, measured from its own windows. The only way in is through glass</li><li><b>What that means at the Mountain Pass:</b> the target sits rear right. On the bottom and top rows the convoy drives towards the mast and his side window faces you; on the middle row it drives away and you see the SUV's closed back, so wait for the next row (or the checkpoint). One test was shooting him through that closed back all along: it now shoots through his side window and checks the glass broke, and a new test checks that a shot at the back stops on the metal</li><li>On every car: the Mountain Pass convoy, the Rain District and its daily contract, and the vehicle test range</li></ul></div></div>
+      <div class="step" hidden><span class="id">2d</span><div class="body"><span class="title">Bare places (the proposal)</span><ul><li>From above, the barest are the Market Square (a fountain and five stalls on 56 × 47 m), the Harbor's quay, the Gala's lawn, the Hotel's forecourt and the Mountain Pass's verges</li><li>Proposed: more stalls, benches, trees, planters and lamp posts in the square; crates, pallets and bollards on the quay; more tables, flower beds and string lights on the lawn; planters, benches and parked cars at the hotel; rocks, bushes and trees along the pass. Nothing may hide the target's still moments or change the walking routes</li><li>Benches come with this, and people will sit on them</li></ul></div></div>
+      <div class="step"><span class="id">3</span><div class="body"><span class="title">Comic moments <span class="status s-done">Built · for your look</span></span><ul><li><b>Pigeon fly-by</b> (your idea) <b>is built, for your look:</b> on a shot that was going to hit the target, the view rides with the bullet as on a bullet-cam, time slowing more and more while a pigeon flaps into the line of fire a few metres short of him. The bullet takes one tail feather and is gone; the pigeon flaps on the spot in a fright, coos, and flies off over the roofs with its feathers drifting down. Back at the rifle a note says so, the round is back in the magazine, nobody in the street has noticed, and the journal page gets a line. Fire skips the film</li><li>It only happens in open air (not through a window or into a car), never in training, and never on Focus, where a spoiled shot would cost time on the clock. A new flying pigeon model, its sounds made in code, a <i>Comic moments</i> switch on the Help page of Settings, and three new tests</li><li><b>Lucky duck</b> is built: on a shot that was going to hit him in the chest or head, the view rides with the bullet while the target stops, spots a coin on the pavement and crouches for it. From the side you see the bullet go over his back; he stands up, admires his coin and walks on</li><li><b>Hat chase</b> is built, and it is the forgiving one: a shot that <i>misses</i> a target narrowly (within about 0.9 m of his cap or hard hat) takes the hat instead of startling the street. It sails off and tumbles along the ground, he runs after it, puts it back on and returns to his spot. Only targets who wear a hat (the foreman on the docks, some daily targets)</li><li><b>Street gags</b>, to spot through the scope, with no effect on your shot: a dog trots out of one doorway with a string of sausages and away through another, and the first passer-by it passes runs after it and gives up, winded. Where people carry umbrellas, one blows inside out and pops back. A gag waits until you are looking through the scope at the target's part of the street, and only counts (note and journal line) if it really was in your picture. The waiter with the wobbling tray is not built: the waiters carry no tray</li><li><b>Test mode</b> (Settings, Help page): every chapter open on the map, and every contract has a comic moment, each kind in turn, with a note at the start saying which one and what to do to see it. Your save is not changed by it</li><li>Tests: seven new ones for the comic moments and the test mode, and the whole suite once, since this touches every person and every shot: 195 of 197 pass, the other two are Unity's own, which it skips</li><li>Rules, so they stay funny and never unfair: about 1 contract in 5 (your save counts 3 to 7 contracts from one moment to the next), never two in a row, never in the training level; a comic miss raises no alarm and gives the bullet back; no animal is ever hurt; each adds a line to the journal; a switch in Settings turns them off</li></ul></div></div>
+      <div class="step"><span class="id">4</span><div class="body"><span class="title">A new installer <span class="status s-done">Built 21 Nov · version 1.1.0</span></span><ul><li><code>Builds/Installer/TeaAndCrosshairs-Setup.exe</code> with its <code>-1.bin</code> part (246 MB together) holds everything on this page from 21 November: the livelier people, the filled places, the Mountain Pass, the four comic moments, the test mode, the cars' glass and metal</li><li>Checked: the whole test suite once more (195 of 198; two are Unity's own, skipped; one guard test failed once and passed when run again), the speed of every place in the built game (2.3 to 4.8 ms a frame, everyone on their walking map), a test install (all 231 files), two starts of the installed game with a clean log, and a clean uninstall</li><li>Not in it: a fix for your friend's "won't start the next day". That is still waiting for their log files</li></ul></div></div>
+    </div>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="roadmap">
+  <span class="eyebrow">3 · Build roadmap</span>
+  <h2>Everything built so far</h2>
+  <p>Open a milestone to see each step: what was built and where to find it in Unity.</p>
+
+  <details class="ms">
+    <summary><h3>Milestone 6 · Art pass</h3><span class="status s-done">Done</span><span class="sub">Real models over the placeholders, place by place</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">·</span><div class="body"><span class="title">Safehouse and people <span class="status s-done">Done</span></span><ul><li>The safehouse room models: desk, lamp, teacup, plant, map board, journal, radio, kettle, door, window view</li><li>Everyone is a Quaternius modular character (CC0), dressed by role, with the dossiers' colours, extras and hand props on their bones, and hit boxes that follow the body</li><li>Smokers, people raising a glass, sitting drivers and riders</li></ul></div></div>
+      <div class="step"><span class="id">6a</span><div class="body"><span class="title">Art tools and the old street <span class="status s-done">Done</span></span><ul><li><code>ArtKit</code> places models, recolours them and merges meshes; <code>BuildingKit</code> dresses every block in the Town kit</li><li>Level 1 and the daily street fully dressed, with 77 more houses, back streets, a park and woods to the horizon</li></ul></div></div>
+      <div class="step"><span class="id">6b</span><div class="body"><span class="title">Vehicles <span class="status s-done">Done</span></span><ul><li>Cars from Kenney's Car Kit (CC0), stretched to the car's size, in each car's colour; tyres and windows still take shots</li><li>Riders sit while they ride; Kenney's speedboat at the docks; a Kenney-style helicopter at the dam with spinning rotors</li></ul></div></div>
+      <div class="step"><span class="id">6c</span><div class="body"><span class="title">Market Square <span class="status s-done">Done</span></span><ul><li>Clock tower, parking garage, stalls, fountain, flags and lanterns, a real metro stairwell people walk down</li><li>The town around it: 78 houses and woods, kept out of both views</li></ul></div></div>
+      <div class="step"><span class="id">6d</span><div class="body"><span class="title">Harbor Docks <span class="status s-done">Done</span></span><ul><li>Cargo ship, gantry crane with its swinging hook, lighthouse on a rocky island, warehouses, jetty</li><li>Port land along the coast: 146 warehouses and 2,688 big containers; the container stack is now 17.3 m high</li><li>A rippling sea with foam along the quay, the ship and the breakwater</li></ul></div></div>
+      <div class="step"><span class="id">6e</span><div class="body"><span class="title">The Grand Hotel <span class="status s-done">Done</span></span><ul><li>The hotel facade, whose 14 window panes still slow, deflect and break; the hall's tables, the terrace, the billboard and the office floor</li><li>A glass office tower, 431 more houses, and a new park: a rippling pond with a natural bank, clustered trees, bushes, flowers and winding paths</li><li>Far houses become simple blocks when small on screen (full detail through the scope): about 6 ms a frame</li></ul></div></div>
+      <div class="step"><span class="id">6f</span><div class="body"><span class="title">Mountain Pass <span class="status s-done">Done</span></span><ul><li>Road beds, guard rails, the checkpoint booth and barrier, the radio mast and rock ledge</li><li>Carved rock crags along the switchbacks, with dark tunnels cut through them so the road stays open; pines in natural clusters</li></ul></div></div>
+      <div class="step"><span class="id">6g</span><div class="body"><span class="title">Rain District, Embassy Gala, The Dam <span class="status s-done">Done</span></span><ul><li>Rain: lit apartment blocks, neon signs, the café awning, a canal with its own water, 696 houses around it</li><li>Gala: the embassy, gardens and gazebo, the bell tower, rooftop garden and crane, a plaza town with a tree-lined square</li><li>Dam: rough canyon walls, railings, the spillway tower, the helipad and a Kenney truck as the fuel bowser, pines on the highlands</li></ul></div></div>
+      <div class="step"><span class="id">·</span><div class="body"><span class="title">Fixes after your look <span class="status s-done">Done</span></span><ul><li>Empty ground filled in every place; a proper umbrella model for the Informant and the decoy</li><li>The Dam: the road surface where the Broker falls now faces up and the parapets sit at road level</li><li>No more flicker on the café building; the Gala's view kept clear by trees, none of them inside houses</li><li>A new painted sky everywhere: soft gradient, sun glow and drifting cumulus clouds, with stars at night</li></ul></div></div>
+      <div class="step"><span class="id">6h</span><div class="body"><span class="title">Final look and test pass <span class="status s-done">Done</span></span><ul><li>Everything rebuilt: eight levels, the daily places, the safehouse, the range and the test scenes</li><li>A scope tour: 36 pictures from every vantage point in <code>Art/ScopeTour/</code></li><li>Frame time in the editor: 3.4–6.9 ms everywhere except the Gala (to check in the real build, 7a)</li><li>Full suite: 179 passed, 0 failed, 2 skipped (Unity's own input tests)</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>Milestone 5 · Levels 5–8</h3><span class="status s-done">Done</span><span class="sub">Vehicles, night and rain, two targets, wind zones, the story's end</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">5a</span><div class="body"><span class="title">Vehicles</span><ul><li>Convoys that follow a road, slow for bends and stop for anyone who got out; two tyre hits halt them</li></ul><p class="where">Scene VehicleTest · SniperGame › Setup › Build Vehicle Test Scene</p></div></div>
+      <div class="step"><span class="id">5b</span><div class="body"><span class="title">Level 5 · Mountain Pass</span><ul><li>Three switchbacks, a checkpoint where Moreau steps out to smoke, radio mast and rock ledge</li></ul><p class="where">SniperGame › Build Level 5 Mountain Pass</p></div></div>
+      <div class="step"><span class="id">5c</span><div class="body"><span class="title">Night, rain and thunder</span><ul><li>Moonlight, glowing neon, rain around you, an illuminated reticle, thunder that hides a shot</li><li>Everyone walks with swinging limbs; a limper dips on every other step</li></ul></div></div>
+      <div class="step"><span class="id">5d</span><div class="body"><span class="title">Level 6 · Rain District</span><ul><li>A neon street by a canal in a storm; two yellow umbrellas, only the Informant limps</li></ul></div></div>
+      <div class="step"><span class="id">5e</span><div class="body"><span class="title">Level 7 · Embassy Gala</span><ul><li>Two targets and a body double; the briefcase handover at the gazebo</li></ul></div></div>
+      <div class="step"><span class="id">5f</span><div class="body"><span class="title">Level 8 · The Dam</span><ul><li>Two wind zones, very long shots, four bodyguards whose gaps open and close, a helicopter escape, and the end of the story</li></ul></div></div>
+      <div class="step"><span class="id">5g</span><div class="body"><span class="title">Daily pool and test pass</span><ul><li>All seven story places join the daily pool once their chapter is done</li><li>179 passed, 0 failed (2 of Unity's own input tests skipped)</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>Milestone 4 · Levels 2–4</h3><span class="status s-done">Done</span><span class="sub">Crowds, visible wind, guards, glass, a timed toast</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">q</span><div class="body"><span class="title">Groundwork</span><ul><li>Two optional challenges per level, outfit extras, a crowd helper</li></ul></div></div>
+      <div class="step"><span class="id">r</span><div class="body"><span class="title">Level 2 · Market Square</span><ul><li>Teo Varga, 24 shoppers, three green lookalikes</li></ul></div></div>
+      <div class="step"><span class="id">s</span><div class="body"><span class="title">Visible wind</span><ul><li>Flags that turn and lift, swaying lanterns and hooks, drifting steam and smoke</li></ul></div></div>
+      <div class="step"><span class="id">t</span><div class="body"><span class="title">Guards</span><ul><li>Longer sight, never flee; a scope glint warning at 1.5 s, caught at 3 s</li></ul></div></div>
+      <div class="step"><span class="id">u</span><div class="body"><span class="title">Level 3 · Harbor Docks</span><ul><li>Foreman Brandt, 16 workers, 2 guards, the speedboat getaway, gusty wind</li></ul></div></div>
+      <div class="step"><span class="id">v</span><div class="body"><span class="title">Glass, the toast, Level 4</span><ul><li>Breakable panes, the toast at 2:30, applause that halves a shot's alert</li></ul></div></div>
+      <div class="step"><span class="id">w</span><div class="body"><span class="title">Daily pool</span><ul><li>The market, docks and hotel as daily places</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>Milestone 3 · Cosy layer</h3><span class="status s-done">Done</span><span class="sub">Safehouse, journal book, a daily contract, curiosities, story unlocks</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">k</span><div class="body"><span class="title">Save file and difficulty</span><ul><li>Calm, Normal and Focus, remembered on the dossier; progress in <code>save.json</code></li></ul></div></div>
+      <div class="step"><span class="id">l</span><div class="body"><span class="title">Safehouse and menus</span><ul><li>A cosy 3D room as the main menu: map, journal, radio, kettle, door; tabbed settings with sharp rounded shapes</li></ul></div></div>
+      <div class="step"><span class="id">m</span><div class="body"><span class="title">Journal book</span><ul><li>Two pages side by side, one per contract and per curiosity</li></ul></div></div>
+      <div class="step"><span class="id">n</span><div class="body"><span class="title">Daily contract</span><ul><li>One regular as today's target, the same all day</li></ul></div></div>
+      <div class="step"><span class="id">o</span><div class="body"><span class="title">Curiosities</span><ul><li>Six little scenes on the old street, found by resting the scope on them</li></ul></div></div>
+      <div class="step"><span class="id">p</span><div class="body"><span class="title">Story unlocks</span><ul><li>Finishing your newest chapter earns the next: at once, or tomorrow if one opened today</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>Milestones 0–2 · Install, Level 1, core feel</h3><span class="status s-done">Done</span><span class="sub">Input, scope, ballistics, people, mission flow, look and sound</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">0</span><div class="body"><span class="title">Install</span><ul><li>Unity 6000.3.27f1 with URP 17.3, Visual Studio, Input System, AI Navigation</li></ul></div></div>
+      <div class="step"><span class="id">a–f</span><div class="body"><span class="title">Level 1 greybox</span><ul><li>Input for mouse and both controllers, scope and binoculars, real bullets with drop and wind, people and the alert meter, the dossier, HUD card and journal, the training street</li></ul></div></div>
+      <div class="step"><span class="id">g–j</span><div class="body"><span class="title">Core feel</span><ul><li>Golden-hour light, CC0 sounds that arrive late with distance, tutorial tips, mil-dots exact at 12×</li></ul></div></div>
+    </div>
+  </details>
+
+  <details class="ms">
+    <summary><h3>Milestones 7–8 · Polish, then mobile</h3><span class="status s-done">7 done</span><span class="sub">Milestone 7 is laid out step by step in Next steps</span></summary>
+    <div class="steps">
+      <div class="step"><span class="id">7</span><div class="body"><span class="title">Polish and PC build</span><ul><li>Speed check (7a), shot feel (7b), the practice range (7c), the lighting per place (7d), the final sounds (7e), the menus (7f), the presentation pictures from the real game (7g), the trailer and gameplay video (7h) and the Windows game (7i): all done</li></ul></div></div>
+      <div class="step"><span class="id">8</span><div class="body"><span class="title">Mobile</span><ul><li>Touch buttons that answer the same input questions; gameplay code stays as it is</li></ul></div></div>
+    </div>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="game">
+  <span class="eyebrow">4 · The game</span>
+  <h2>Watching and patience more than reflexes</h2>
+  <p>Every level is a calm little puzzle: who is the target, where will they stop, and how do I allow for distance and wind?</p>
+  <div class="loop" aria-label="The loop of one contract">
+    <span>Safehouse</span><em>→</em><span>Dossier</span><em>→</em><span>Watch</span><em>→</em><span>Identify</span><em>→</em><span>Wait</span><em>→</em><span>One shot</span><em>→</em><span>Journal</span>
+  </div>
+  <div class="grid2">
+    <div class="note"><h3>No pressure</h3><p>No timer by default and no "Mission failed". If the target slips away, the town calms down and his routine starts again.</p></div>
+    <div class="note"><h3>Identify, don't guess</h3><p>The target is never highlighted. You match clothing, accessories and behaviour from the dossier.</p></div>
+    <div class="note"><h3>Real bullets, calm feel</h3><p>Bullets drop, take time to arrive and drift in the wind, so a long shot feels earned. The default difficulty is forgiving.</p></div>
+    <div class="note"><h3>A daily habit</h3><p>A new contract every day, story chapters that unlock one a day, and curiosities to spot.</p></div>
+  </div>
+  <p class="muted">The story stays light, told only in briefings. Your handler Mara trains you on a closed street, then sends you after a smuggling network run by someone known only as the Broker. The last level puts the Broker in your scope.</p>
+</section>
+
+<!-- 5 -->
+<section id="decisions">
+  <span class="eyebrow">5 · Agreed decisions</span>
+  <h2>Settled, so the code follows them</h2>
+  <dl class="rows">
+    <div><dt>Name</dt><dd>Tea &amp; Crosshairs, with the Teacup Scope logo (kit in <code>Branding/</code>)</dd></div>
+    <div><dt>Mood</dt><dd>Cosy and relaxing, played for yourself every day for an hour or less. Nothing competitive.</dd></div>
+    <div><dt>Rifle</dt><dd>Bolt-action, 5-round magazine and 10 spare. 1.2 s bolt between shots, 3 s reload.</dd></div>
+    <div><dt>Binoculars</dt><dd>6× and a wider view. Fire tags the person under the crosshair with an outline; it never reveals who the target is.</dd></div>
+    <div><dt>HUD</dt><dd>One small cream "paper note" card bottom-left: distance, four breath dots, your rounds, and the wind line on Calm. Nothing else.</dd></div>
+    <div><dt>Difficulty</dt><dd>Calm (default): 6 s breath, 0.8× sway, half wind. Normal: 4 s, 1×, 1×. Focus: 4 s, 1.3× sway, 1.5× wind and a gentle countdown.</dd></div>
+    <div><dt>No timer</dt><dd>Routines loop forever. Timers exist only on Focus.</dd></div>
+    <div><dt>Alert</dt><dd>When Alarmed, the town starts to settle after 20 s with no new shots or bodies, so it never stays stuck.</dd></div>
+    <div><dt>Glass</dt><dd>The first bullet through a pane slows, drifts a little and shatters it (+20 alert). People and the rangefinder see through glass.</dd></div>
+    <div><dt>Guards</dt><dd>From Level 3. See 60 m, never flee. Keep your scope on one for 3 s within 150 m and he catches the glint (a tip warns at 1.5 s).</dd></div>
+    <div><dt>Daily</dt><dd>One per real day, the same target all day, from a pool of finished places. No guards or challenges; only the first finish goes in the journal.</dd></div>
+    <div><dt>Story</dt><dd>Finishing your newest chapter earns the next: at once if none opened today, otherwise tomorrow. Replays unlock nothing.</dd></div>
+    <div><dt>Civilians</dt><dd>Hitting one isn't a fail. It raises the alert and marks the page "messy".</dd></div>
+    <div><dt>Hits</dt><dd>Stylised, no blood: a puff of lint and cloth scraps, the person collapses onto their back, a soft thud.</dd></div>
+    <div><dt>Positions</dt><dd>Tab for the next vantage point; LB/RB on a pad. Moving takes about 2 s with a fade.</dd></div>
+    <div><dt>Sound</dt><dd>Free CC0 downloads only, asked about one file at a time.</dd></div>
+    <div><dt>Fonts</dt><dd>Fredoka SemiBold for titles and numbers, Nunito for text (both OFL).</dd></div>
+  </dl>
+</section>
+
+<!-- 6 -->
+<section id="look">
+  <span class="eyebrow">6 · Look and feel</span>
+  <h2>Low-poly, pastel, golden hour</h2>
+  <p>Chunky flat-shaded shapes, a pastel European town and warm late-afternoon light. Target clothing uses strong colours so identification stays readable. Each place has its own time and weather: a morning market, a sea breeze, an evening terrace, a rainy neon night.</p>
+  <div class="shots">
+    <figure><img src="img/rooftop.jpg" alt="In game: the rooftop parapet with a plant and a cup of tea, the pastel street below" loading="lazy"><figcaption>In game: the mood we agreed on, the tea on the parapet</figcaption></figure>
+    <figure><img src="img/scope-card.jpg" alt="In game: the scope at 12× on the old street, a woman in a red top by the bus shelter, the cream card showing 280 m" loading="lazy"><figcaption>In game: the scope and the cream card</figcaption></figure>
+    <figure><img src="img/bulletcam.jpg" alt="In game: the brass bullet flying over the harbour apron towards the ship" loading="lazy"><figcaption>In game: the bullet cam over the harbour</figcaption></figure>
+    <figure><img src="img/journal-book.jpg" alt="In game: the journal open in the safehouse, Harbor Docks beside Pigeons on the bench" loading="lazy"><figcaption>In game: the journal in the safehouse</figcaption></figure>
+    <figure><img src="img/street.jpg" alt="In game: the view down the old street from the rooftop" loading="lazy"><figcaption>In game: the old street</figcaption></figure>
+    <figure><img src="img/hotel.jpg" alt="In game: the Grand Hotel's facade and terrace" loading="lazy"><figcaption>In game: the Grand Hotel</figcaption></figure>
+    <figure><img src="img/harbor.jpg" alt="In game: the container yard at the docks" loading="lazy"><figcaption>In game: the container yard</figcaption></figure>
+    <figure><img src="img/sea.jpg" alt="In game: the rippling sea, the breakwater and the lighthouse" loading="lazy"><figcaption>In game: the new sea</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="ritual">
+  <span class="eyebrow">7 · Daily ritual</span>
+  <h2>Twenty to forty minutes, never punished for stopping</h2>
+  <div class="table"><table>
+    <thead><tr><th>Part</th><th>What it is</th><th class="num">Time</th></tr></thead>
+    <tbody>
+      <tr><td>Safehouse</td><td>A cosy room that is the main menu: desk, journal, the town map, the radio, rain or sun in the window.</td><td class="num">1 min</td></tr>
+      <tr><td>Daily contract</td><td>Today's place and target from your pool of finished places; always a fresh puzzle.</td><td class="num">5–10 min</td></tr>
+      <tr><td>Story contract</td><td>The eight handmade levels, one a day, lasting a week or two of evenings.</td><td class="num">5–10 min</td></tr>
+      <tr><td>Curiosities</td><td>Little scenes to spot through the scope: a cat on a roof, washing on a line. Each fills a journal page.</td><td class="num">any</td></tr>
+      <tr><td>Range</td><td>A quiet practice area with no goals.</td><td class="num">any</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 8 -->
+<section id="controls">
+  <span class="eyebrow">8 · Controls</span>
+  <h2>Mouse, Xbox and PlayStation</h2>
+  <p>Button prompts follow whatever you touched last.</p>
+  <div class="table"><table>
+    <thead><tr><th>Action</th><th>Keyboard + mouse</th><th>Xbox</th><th>PlayStation</th></tr></thead>
+    <tbody>
+      <tr><td>Look</td><td>Mouse</td><td>Right stick</td><td>Right stick</td></tr>
+      <tr><td>Scope</td><td>Right mouse</td><td>LT</td><td>L2</td></tr>
+      <tr><td>Fire / tag</td><td>Left mouse</td><td>RT</td><td>R2</td></tr>
+      <tr><td>Hold breath</td><td>Shift</td><td>L3</td><td>L3</td></tr>
+      <tr><td>Zoom</td><td>Scroll wheel</td><td>D-pad ↑ ↓</td><td>D-pad ↑ ↓</td></tr>
+      <tr><td>Reload</td><td>R</td><td>X</td><td>Square</td></tr>
+      <tr><td>Binoculars</td><td>B</td><td>Y</td><td>Triangle</td></tr>
+      <tr><td>Change position</td><td>Tab</td><td>LB / RB</td><td>L1 / R1</td></tr>
+      <tr><td>Pause</td><td>Esc</td><td>Menu</td><td>Options</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Scoped turning slows with zoom so the reticle moves the same at every magnification. On a pad, turning slows by 40% over any person (never only the target). Rumble: a kick when you fire, a soft heartbeat while you hold your breath.</p>
+</section>
+
+<!-- 9 -->
+<section id="systems">
+  <span class="eyebrow">9 · Sniper systems</span>
+  <h2>Scope, breath and real bullets</h2>
+  <div class="table"><table>
+    <thead><tr><th>View</th><th class="num">Zoom</th><th class="num">Field of view</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Unscoped</td><td class="num">1×</td><td class="num">60°</td><td>Rangefinder hidden</td></tr>
+      <tr><td>Scope low</td><td class="num">4×</td><td class="num">16.4°</td><td>When you raise the scope</td></tr>
+      <tr><td>Scope mid</td><td class="num">8×</td><td class="num">8.3°</td><td></td></tr>
+      <tr><td>Scope high</td><td class="num">12×</td><td class="num">5.5°</td><td>Mil-dots exact here (1 dot = 1 mil)</td></tr>
+      <tr><td>Binoculars</td><td class="num">6×</td><td class="num">11.0°</td><td>Tag people, can't fire</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Breath:</b> the sway drops to 10% while you hold your breath (6 s on Calm, 4 s otherwise). After 1.5 s it refills over 3 s; run out and the sway jumps to 2.5× for 3 s.</p>
+  <p><b>Bullets</b> leave at 850 m/s, zeroed at 100 m, with gravity, drag and wind. A head is about 25 cm, so from 300 m aiming straight at it misses: the first lesson.</p>
+  <div class="table"><table>
+    <thead><tr><th class="num">Distance</th><th class="num">Flight</th><th class="num">Drop</th><th class="num">Hold over</th><th class="num">Lead a walker</th></tr></thead>
+    <tbody>
+      <tr><td class="num">100 m</td><td class="num">0.12 s</td><td class="num">0 cm</td><td class="num">0 mil</td><td class="num">0.16 m</td></tr>
+      <tr><td class="num">200 m</td><td class="num">0.24 s</td><td class="num">14 cm</td><td class="num">0.7 mil</td><td class="num">0.33 m</td></tr>
+      <tr><td class="num">300 m</td><td class="num">0.35 s</td><td class="num">41 cm</td><td class="num">1.4 mil</td><td class="num">0.49 m</td></tr>
+      <tr><td class="num">400 m</td><td class="num">0.47 s</td><td class="num">81 cm</td><td class="num">2.0 mil</td><td class="num">0.66 m</td></tr>
+      <tr><td class="num">600 m</td><td class="num">0.71 s</td><td class="num">2.04 m</td><td class="num">3.4 mil</td><td class="num">0.99 m</td></tr>
+      <tr><td class="num">800 m</td><td class="num">0.94 s</td><td class="num">3.80 m</td><td class="num">4.8 mil</td><td class="num">1.32 m</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Without drag; with the game's drag a 300 m shot drops about 45 cm, so hold 1.5 dots high. Damage: head 400 (always a kill), body 120 (kill), limb 45 (wounded, and the bullet carries on into the body behind). Bullet-cam rides with kill shots over 150 m in slow motion (about 3 s; Fire skips it).</p>
+</section>
+
+<!-- 10 -->
+<section id="npcs">
+  <span class="eyebrow">10 · People and alert</span>
+  <h2>A town that notices, then settles</h2>
+  <div class="grid2">
+    <div class="note"><h3>Civilians</h3><p>Walk routes at 1.2–1.5 m/s and idle at stops (a phone, a bench, a shop window). Run for an exit when alarmed.</p></div>
+    <div class="note"><h3>The target</h3><p>A routine with 2–4 still moments. Moves to cover when alarmed and escapes at full alert.</p></div>
+    <div class="note"><h3>Guards</h3><p>See further, never flee, and add extra alert for trouble they notice themselves.</p></div>
+  </div>
+  <div class="table"><table>
+    <thead><tr><th>Event</th><th class="num">Alert</th></tr></thead>
+    <tbody>
+      <tr><td>Gunshot heard (at the speed of sound)</td><td class="num">+20</td></tr>
+      <tr><td>Near miss within 3 m of someone</td><td class="num">+25</td></tr>
+      <tr><td>Someone sees a body</td><td class="num">+35</td></tr>
+      <tr><td>Civilian hit</td><td class="num">+40</td></tr>
+      <tr><td>Target wounded</td><td class="num">+30</td></tr>
+      <tr><td>A window shatters</td><td class="num">+20</td></tr>
+      <tr><td>A guard catches your scope's glint</td><td class="num">+50</td></tr>
+      <tr><td>Shot during the toast's applause</td><td class="num">×0.5</td></tr>
+      <tr><td>Shot under thunder</td><td class="num">×0.1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Calm 0–33 · Suspicious 34–66 (people look, the target walks faster) · Alarmed 67–99 (civilians flee, the target hides) · Full 100 (the target runs; the town calms and his routine starts again).</p>
+</section>
+
+<!-- 11 -->
+<section id="journal">
+  <span class="eyebrow">11 · Journal stamps</span>
+  <h2>A scrapbook, not a scoreboard</h2>
+  <p>Each finished contract fills a page: the place, the target, the shot distance, how long you watched, and any stamps.</p>
+  <dl class="rows">
+    <div><dt>One shot</dt><dd>The first bullet was the one that counted.</dd></div>
+    <div><dt>Clean</dt><dd>A headshot on the target.</dd></div>
+    <div><dt>Long shot</dt><dd>Over the place's long-shot distance.</dd></div>
+    <div><dt>Unseen</dt><dd>No witnesses, and the alert never left Calm.</dd></div>
+    <div><dt>Patient</dt><dd>You waited for one of the target's still moments.</dd></div>
+    <div><dt>Messy</dt><dd>A civilian was hit. Nothing is taken away.</dd></div>
+  </dl>
+</section>
+
+<!-- 12 -->
+<section id="levels">
+  <span class="eyebrow">12 · The eight levels</span>
+  <h2>One new idea per chapter</h2>
+  <p class="muted small">The bar shows each level's shooting distance on a 0–900 m scale. Timers apply on Focus only.</p>
+  <div class="levels">
+    <article class="level"><header><span class="no">01</span><h3>Rooftop Training</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="100 to 300 metres"><span style="left:11%;width:22%"></span></div>
+      <dl><dt>Target</dt><dd>Instructor Kessler: red jacket, black cap, clipboard</dd><dt>Moment</dt><dd>20 s at the bus shelter, 260 m away</dd><dt>Positions</dt><dd>Rooftop · water tower</dd><dt>Challenges</dt><dd>No missed dummies · a headshot on Kessler</dd></dl></article>
+    <article class="level"><header><span class="no">02</span><h3>Market Square</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="150 to 280 metres"><span style="left:17%;width:14%"></span></div>
+      <dl><dt>Target</dt><dd>Teo Varga: green rain jacket, grey backpack</dd><dt>Moment</dt><dd>25 s at the fountain, his back to the stalls</dd><dt>Positions</dt><dd>Clock tower · garage roof</dd><dt>Challenges</dt><dd>Tag him first · zero witnesses</dd></dl></article>
+    <article class="level"><header><span class="no">03</span><h3>Harbor Docks</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="300 to 450 metres"><span style="left:33%;width:17%"></span></div>
+      <dl><dt>Target</dt><dd>Foreman Brandt: the only orange hard hat</dd><dt>Moment</dt><dd>25 s checking the cargo, facing the ship</dd><dt>Positions</dt><dd>Crane cab · container stack · lighthouse</dd><dt>Challenges</dt><dd>A kill over 400 m · guards never alerted</dd></dl></article>
+    <article class="level"><header><span class="no">04</span><h3>Grand Hotel</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="200 to 300 metres"><span style="left:22%;width:11%"></span></div>
+      <dl><dt>Target</dt><dd>Victor Lane: cream suit, blue tie, glasses</dd><dt>Moment</dt><dd>The toast at 2:30, behind glass, or the terrace</dd><dt>Positions</dt><dd>Office tower · billboard</dd><dt>Challenges</dt><dd>Shoot during the applause · break no glass</dd></dl></article>
+    <article class="level"><header><span class="no">05</span><h3>Mountain Pass</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="350 to 550 metres"><span style="left:39%;width:22%"></span></div>
+      <dl><dt>Target</dt><dd>Ilan Moreau: grey suit, sunglasses, in the middle SUV</dd><dt>Moment</dt><dd>The checkpoint stop, or a forced stop after a tyre shot</dd><dt>Positions</dt><dd>Radio mast · rock ledge</dd><dt>Challenges</dt><dd>Hit him while moving · bodyguards untouched</dd></dl></article>
+    <article class="level"><header><span class="no">06</span><h3>Rain District</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="150 to 300 metres"><span style="left:17%;width:16%"></span></div>
+      <dl><dt>Target</dt><dd>The Informant: yellow umbrella, limps on his left leg</dd><dt>Moment</dt><dd>30 s under the café awning</dd><dt>Positions</dt><dd>Sign gantry · apartment balcony</dd><dt>Challenges</dt><dd>Shoot under thunder · one bullet</dd></dl></article>
+    <article class="level"><header><span class="no">07</span><h3>Embassy Gala</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="250 to 400 metres"><span style="left:28%;width:16%"></span></div>
+      <dl><dt>Targets</dt><dd>The Dealer (gets the silver briefcase) and the Buyer (red dress)</dd><dt>Moment</dt><dd>The handover at the gazebo</dd><dt>Positions</dt><dd>Bell tower · rooftop garden · crane</dd><dt>Challenges</dt><dd>Both within 5 s · decoy untouched</dd></dl></article>
+    <article class="level"><header><span class="no">08</span><h3>The Dam</h3><span class="status s-done">Art done</span></header>
+      <div class="range" aria-label="600 to 850 metres"><span style="left:67%;width:28%"></span></div>
+      <dl><dt>Target</dt><dd>The Broker: charcoal coat, white hair, a cane, four guards</dd><dt>Moment</dt><dd>8 s at the viewing bay, mid-dam</dd><dt>Positions</dt><dd>Canyon ridge · spillway tower</dd><dt>Challenges</dt><dd>A kill over 800 m · one bullet</dd></dl></article>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="art">
+  <span class="eyebrow">13 · Art sources</span>
+  <h2>Where the models come from</h2>
+  <dl class="rows">
+    <div><dt>Made for us</dt><dd>109 low-poly models built in Blender from scripts (town kit, market, harbour, hotel, mountain, later levels, safehouse, props), plus the Kenney-style helicopter. Sources in <code>Art/</code>.</dd></div>
+    <div><dt>People</dt><dd>Quaternius Ultimate Modular Characters, men and women (CC0).</dd></div>
+    <div><dt>Vehicles</dt><dd>Kenney Car Kit and Watercraft Kit (CC0), downloads kept in <code>Art/Downloads/</code>.</dd></div>
+    <div><dt>Made in code</dt><dd>The park (lawn, pond, plants, paths), the sea, the glass office tower, the rock crags and tunnels of the mountain and the dam, the filler towns and woods.</dd></div>
+    <div><dt>Water</dt><dd>One stylised water shader for ponds, the canal and the sea: see-through, rippling, with sun glints and a foamy edge.</dd></div>
+    <div><dt>Sky</dt><dd>The Cozy Sky shader: a soft gradient, a glow round the sun and drifting painted clouds lit by the sun; the same shader does the night with stars.</dd></div>
+    <div><dt>Sounds, music</dt><dd>CC0 downloads only, listed in <code>Audio/CREDITS.md</code>.</dd></div>
+  </dl>
+</section>
+
+<!-- 14 -->
+<section id="code">
+  <span class="eyebrow">14 · Code structure</span>
+  <h2>Small scripts, one job each</h2>
+  <p>Gameplay reads one input interface, level settings come from data assets, and visuals live in prefabs, so the art pass never touches gameplay code.</p>
+<pre class="tree">Assets/_Game/
+├─ Scripts/
+│  ├─ Core/       services, settings, save files, difficulty
+│  ├─ Input/      IPlayerInput, PC input, device tracker, rumble
+│  ├─ Player/     aim, vantage points, binoculars
+│  ├─ Weapons/    scope, sway, breath, rifle, bullets, wind
+│  ├─ Combat/     hitboxes, health, glass panes
+│  ├─ NPC/        movement, routes, perception, brain, characters
+│  ├─ Vehicles/   convoys, passengers, tyres, getaways
+│  ├─ Mission/    levels, alert, journal, daily, curiosities, story
+│  ├─ Safehouse/  room objects, map, radio
+│  ├─ UI/         HUD card, scope overlay, menus, journal book
+│  ├─ Audio/      sounds and ambience
+│  └─ Editor/     level builders, ArtKit, BuildingKit, TownFill,
+│                 ParkBuilder, SeaBuilder, CragBuilder, KenneyCar,
+│                 ScopeTour (never shipped)
+├─ Shaders/       Stylized Water, Cozy Sky
+├─ Models/        Town, Market, Harbor, Hotel, Vehicles, …
+├─ Generated/     merged meshes the builders save
+├─ Scenes/        Safehouse, L01–L08, the daily places, tests
+└─ Tests/PlayMode/  181 tests</pre>
+  <p class="muted small">Every scene is rebuilt from its builder (menu SniperGame › Build …), so a level can always be regenerated exactly. Progress lives in <code>save.json</code> and <code>journal.json</code>.</p>
+</section>
+
+<!-- 15 -->
+<section id="setup">
+  <span class="eyebrow">15 · Setting up on a new PC</span>
+  <h2>About an hour, mostly downloads</h2>
+  <ol class="how">
+    <li>Install Unity Hub from unity.com/download and sign in (Personal licence).</li>
+    <li>In Hub, <b>Installs › Install Editor</b>: version 6000.3.27f1, without Visual Studio (you already have it) and without Android or iOS.</li>
+    <li>In Visual Studio Installer, tick <b>Game development with Unity</b>.</li>
+    <li>Copy the whole <code>sniper game</code> folder to the new PC and open it from Hub with the same editor version.</li>
+    <li>In Unity, <b>Edit › Preferences › External Tools</b>: set the script editor to Visual Studio.</li>
+  </ol>
+</section>
+
+<!-- 16 -->
+<section id="notv1">
+  <span class="eyebrow">16 · Not in version 1</span>
+  <h2>Left out on purpose</h2>
+  <ul>
+    <li>Points, grades or any competitive scoring</li>
+    <li>Walking around (you only switch vantage points)</li>
+    <li>Online features, multiplayer, leaderboards</li>
+    <li>Cutscenes or voice acting</li>
+    <li>Weapon upgrades or a choice of rifles</li>
+    <li>A mobile build (the code is ready; it's Milestone 8)</li>
+  </ul>
+</section>
+
+<footer>Tea &amp; Crosshairs plan · v2.5 · 21 Nov 2026 · Milestones 0–7 built and tested: the game's installer is in Builds/Installer, the trailer and gameplay video in Branding/Video. After release: livelier people, the four comic moments, a test mode, the Mountain Pass and the cars are built and in the new installer (version 1.1.0). Every picture on this page is from the running game. Numbers like damage, sway and alert are starting values to tune while playing.</footer>
+</div>

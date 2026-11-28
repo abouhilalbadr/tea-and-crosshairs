@@ -1,0 +1,5 @@
+place,view,average ms,95% of frames under ms,worst ms
+L04_GrandHotel,Vantage 1 - Office tower (scripts and CPU 1.9 / graphics card 4.1),4.3,4.4,4.9
+L04_GrandHotel,Vantage 2 - Billboard (scripts and CPU 2.0 / graphics card 4.6),4.7,4.9,5.5
+Daily_Hotel,Vantage 1 - Office tower (scripts and CPU 1.8 / graphics card 4.0),4.2,4.3,5.0
+Daily_Hotel,Vantage 2 - Billboard (scripts and CPU 1.8 / graphics card 4.6),4.7,4.8,6.1

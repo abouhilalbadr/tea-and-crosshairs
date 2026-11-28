@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304ca6baddca23e43a3ef51528767033, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: SniperGame::SniperGame.Audio.SoundLibrary
+  shots:
+  - {fileID: 8300000, guid: 90d72d9bc573041448703753e1aa6b35, type: 3}
+  echo: {fileID: 8300000, guid: 83348790e91eda9448d71f971a055521, type: 3}
+  bolt: {fileID: 8300000, guid: a96adbddf2e391147ad2dbc3f62aef2c, type: 3}
+  reload: {fileID: 8300000, guid: 1d58e69b1c8ccf64d8f1f5000e3b462d, type: 3}
+  bodyImpacts:
+  - {fileID: 8300000, guid: c2b3989f8fb083a4fa825663e72800aa, type: 3}
+  - {fileID: 8300000, guid: de5550862a46d1e41853fb0484f760ca, type: 3}
+  - {fileID: 8300000, guid: 43c4b26b01114af4b9f76b2293f6bfd5, type: 3}
+  groundImpacts:
+  - {fileID: 8300000, guid: 49506a4caf52e9c4a905a069cdbb146d, type: 3}
+  bulletWhoosh: {fileID: 8300000, guid: 0f6e36e514b3429478e355afe2ee1283, type: 3}
+  glassBreak: {fileID: 8300000, guid: 0edb508d5ba7cac47aec556109f0a042, type: 3}
+  applause: {fileID: 8300000, guid: 1d03eebb31f59184aa8b5dac62f55036, type: 3}
+  pigeonFlutter: {fileID: 8300000, guid: 0d07c6fefe009804eb6fc4f15cffbeeb, type: 3}
+  pigeonCoo: {fileID: 8300000, guid: f36690480dc014b4db88433f909b993e, type: 3}
+  breathIn: {fileID: 8300000, guid: 620da33c88c0941488356db8d17e1254, type: 3}
+  breathOut: {fileID: 8300000, guid: f37aa5689ce7a584ba9cfedb00d7f3dc, type: 3}
+  click: {fileID: 8300000, guid: c6577b85db097ad43b5ed6a3733baa25, type: 3}
+  page: {fileID: 8300000, guid: 1d4fb16284ea8f7419c572ada20b3da1, type: 3}
+  tag: {fileID: 8300000, guid: a6b9e36ac34d8b742a163cb2575830f6, type: 3}
+  townAmbience: {fileID: 8300000, guid: bff18febf5e922140ae32862a11be4c3, type: 3}
+  music:
+  - {fileID: 8300000, guid: d00a494cf2285574797f7868b9487b77, type: 3}
+  - {fileID: 8300000, guid: 723b848a008a1a44b842e3c6dfa21abf, type: 3}
+  - {fileID: 8300000, guid: 014e524572ff0ba4fb4a16f9aa084e5d, type: 3}
+  - {fileID: 8300000, guid: 7534baab1138cfc4aba4b20aa6a2e945, type: 3}

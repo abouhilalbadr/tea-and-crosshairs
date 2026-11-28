@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beed0878e964d04b9afd78383042a9e, type: 3}
+  m_Name: L08_TheDam
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.LevelDefinition
+  title: The Dam
+  location: A hydro dam above a canyon
+  timeOfDay: Dusk
+  target: {fileID: 11400000, guid: 1e2b730c50297b945b0426c2c9e71a32, type: 2}
+  secondTarget: {fileID: 0}
+  closingNote: 'Mara: "That''s the Broker, and that''s the last of his names. Thank
+    you for your patience, all of it. Put the kettle on; the town is yours to watch
+    now, just for the quiet of it."'
+  briefing: 'Mara: "The Broker himself, at last. He walks the dam to his helicopter
+    and back while it refuels, and stops in the middle for the view; he always does.
+    The wind blows one way over the dam and the other down the canyon. Wait for a
+    gap between his guards."'
+  windSpeed: 6
+  windDirection: 250
+  windGusts: 0.35
+  longShotDistance: 600
+  challengeRules:
+  - kind: 4
+    value: 800
+  - kind: 11
+    value: 0
+  calmDownSeconds: 60
+  focusTimerSeconds: 90

@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70c9b61c83119914189af4c174ed6454, type: 3}
+  m_Name: CuriosityCatalog
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.CuriosityCatalog
+  entries:
+  - id: cat-shelter
+    title: A cat asleep on the bus shelter
+    note: Curled up on the warm roof of the bus shelter, one ear twitching whenever
+      someone walked past. It never once looked up.
+    place: The old street
+  - id: washing-line
+    title: Washing between the houses
+    note: 'Someone''s laundry strung across the street between two windows: a pink
+      shirt, a blue towel, a yellow sock. It swayed gently the whole time.'
+    place: The old street
+  - id: rooftop-garden
+    title: A garden on a roof
+    note: Tomato plants, a sunflower and one small chair, high above the street.
+      Somebody's quiet place.
+    place: The old street
+  - id: balloon-kiosk
+    title: A runaway balloon
+    note: A red balloon caught on the kiosk roof, bobbing in the breeze. Someone
+      small is probably still looking for it.
+    place: The old street
+  - id: pigeons-bench
+    title: Pigeons on the bench
+    note: Three pigeons sharing the bench by the street, waiting very patiently for
+      crumbs.
+    place: The old street
+  - id: chalk-sun
+    title: A chalk sun
+    note: A big yellow sun drawn in chalk on the paving. The next rain will wash
+      it away, so it's good someone saw it.
+    place: The old street

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4beed0878e964d04b9afd78383042a9e, type: 3}
+  m_Name: L04_GrandHotel
+  m_EditorClassIdentifier: SniperGame::SniperGame.Mission.LevelDefinition
+  title: Grand Hotel
+  location: An evening reception at the Grand Hotel
+  timeOfDay: Evening
+  target: {fileID: 11400000, guid: 7cf2465a71effbf4c81df205121d3bf3, type: 2}
+  briefing: 'Mara: "Lane raises a glass at half past. When the room applauds, nobody
+    hears much else. The windows will spoil a first shot, so either wait for the
+    terrace or make the second one count."'
+  windSpeed: 1.5
+  windDirection: 60
+  windGusts: 0.3
+  longShotDistance: 250
+  challengeRules:
+  - kind: 6
+    value: 0
+  - kind: 7
+    value: 0
+  calmDownSeconds: 45
+  focusTimerSeconds: 360

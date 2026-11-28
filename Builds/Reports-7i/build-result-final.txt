@@ -1,0 +1,2 @@
+Succeeded in 00:01:47, 4151 MB, 0 errors, 0 warnings
+18 scenes: Safehouse, L01_RooftopTraining, ScopeTest, Daily_Street, L02_MarketSquare, L03_HarborDocks, L04_GrandHotel, Daily_Market, Daily_Harbor, Daily_Hotel, L05_MountainPass, L06_RainDistrict, L07_EmbassyGala, L08_TheDam, Daily_Mountain, Daily_Rain, Daily_Gala, Daily_Dam
